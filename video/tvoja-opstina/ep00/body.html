@@ -1,0 +1,102 @@
+<style>
+.nav{position:absolute;left:64px;right:64px;top:96px;display:flex;gap:10px;z-index:5}
+.nav div{flex:1;height:10px;background:#e4e8f6}
+.nav div.on{background:#253f87}
+.tile{position:absolute;width:290px;height:290px;background:var(--p100);box-sizing:border-box;padding:28px}
+.tile .mono{font-size:34px;color:var(--p400)}
+.tile .disp{font-size:58px;color:var(--p900);position:absolute;left:28px;bottom:30px}
+.box{position:absolute;background:#fff;border:4px solid var(--p700);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card{position:absolute;width:466px;height:300px;background:var(--s200);box-sizing:border-box;padding:30px 32px}
+.card .mono{font-size:38px;color:var(--p400)}
+.card .disp{font-size:60px;color:var(--p900);margin-top:26px}
+.card .ds{font-family:Inter;font-weight:500;font-size:30px;color:var(--ink6);margin-top:16px}
+.stat .mono{font-size:84px;color:var(--p900);line-height:1}
+.stat .lbl{font-size:26px;margin-top:8px}
+.nodeR{fill:#fff;stroke:#253f87;stroke-width:4}
+.nodeT{font-family:Oswald;font-weight:700;font-size:32px;text-transform:uppercase;fill:#16265a}
+.nodeS{font-family:Inter;font-weight:500;font-size:22px;fill:#414a6d}
+.edge{fill:none;stroke-width:5}
+.el{font-family:Inter;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.ep{position:absolute;left:64px;width:952px;height:58px;display:flex;align-items:center;box-sizing:border-box;padding-left:20px;font-family:Inter;font-weight:600;font-size:34px;color:var(--ink9);background:var(--s200)}
+.ep .mono{width:80px;color:var(--p400);font-size:30px}
+</style>
+<div class="nav" id="nav"></div>
+
+<!-- s1 budget (dark) -->
+<div class="scene" id="s1" style="background:var(--p900)">
+ <div class="abs nad" id="s1n" style="left:64px;top:150px;color:#b7c4ee">Твоја општина · 00 · Шта је општина</div>
+ <div class="abs lbl" id="s1l" style="left:64px;top:470px;color:#b7c4ee">Буџет општине Кнић · 2026.</div>
+ <div class="abs mono" id="s1v" style="left:64px;top:530px;font-size:132px;color:#fff;letter-spacing:-.03em">0</div>
+ <div class="abs disp" id="s1d" style="left:64px;top:700px;font-size:64px;color:#fff">динара</div>
+ <div class="abs" id="s1x" style="left:64px;top:800px;width:952px;font-family:Inter;font-weight:500;font-size:30px;line-height:1.4;color:#b7c4ee">после другог ребаланса: приходи 647,1 мил. + неутрошена средства из ранијих година 47,0 мил.</div>
+ <div class="abs disp" id="s1q" style="left:64px;top:1010px;font-size:150px;color:#fff">Ко <span style="color:#ff8d9c">одлучује?</span></div>
+</div>
+
+<!-- s2 JLS -->
+<div class="scene" id="s2">
+ <div class="abs nad" style="left:64px;top:150px">Шта је општина</div>
+ <div class="abs disp" id="s2t" style="left:64px;top:210px;width:952px;font-size:96px;color:var(--p900)">Јединица<br>локалне самоуправе</div>
+ <div class="tile" id="s2a" style="left:64px;top:470px"><div class="mono">01</div><div class="disp">Имовина</div></div>
+ <div class="tile" id="s2b" style="left:395px;top:470px"><div class="mono">02</div><div class="disp">Буџет</div></div>
+ <div class="tile" id="s2c" style="left:726px;top:470px"><div class="mono">03</div><div class="disp">Органи</div></div>
+ <div class="abs lbl" id="s2l" style="left:64px;top:830px">Поверени послови</div>
+ <div class="box" id="s2r" style="left:64px;top:885px;width:380px;height:130px"><div class="disp" style="font-size:52px;color:var(--p900)">Република</div></div>
+ <svg class="abs" id="s2ar" style="left:444px;top:885px" width="192" height="130"><line x1="14" y1="65" x2="160" y2="65" stroke="#253f87" stroke-width="6"/><path d="M150,45 L176,65 L150,85" fill="none" stroke="#253f87" stroke-width="6"/></svg>
+ <div class="box" id="s2o" style="left:636px;top:885px;width:380px;height:130px;background:var(--p700);border-color:var(--p700)"><div class="disp" style="font-size:52px;color:#fff">Општина</div></div>
+ <div class="abs" id="s2e" style="left:64px;top:1060px;width:952px;height:120px;border:4px solid var(--red);box-sizing:border-box;display:flex;align-items:center;padding:0 30px;font-family:Inter;font-weight:600;font-size:38px;color:var(--ink9)"><span class="lbl" style="color:var(--redtx);margin-right:22px">нпр.</span>део инспекцијског надзора</div>
+</div>
+
+<!-- s3 organs -->
+<div class="scene" id="s3">
+ <div class="abs nad" style="left:64px;top:150px">Статут општине Кнић · чл. 25</div>
+ <div class="abs disp" id="s3t" style="left:64px;top:210px;font-size:110px;color:var(--p900)"><span style="color:var(--red)">4</span> органа општине</div>
+ <div class="card" id="c0" style="left:64px;top:400px"><div class="mono">01</div><div class="disp">Скупштина<br>општине</div><div class="ds">25 одборника</div></div>
+ <div class="card" id="c1" style="left:550px;top:400px"><div class="mono">02</div><div class="disp">Председник<br>општине</div><div class="ds">бира га Скупштина</div></div>
+ <div class="card" id="c2" style="left:64px;top:720px"><div class="mono">03</div><div class="disp">Општинско<br>веће</div><div class="ds">председник + 6 чланова</div></div>
+ <div class="card" id="c3" style="left:550px;top:720px"><div class="mono">04</div><div class="disp">Општинска<br>управа</div><div class="ds">спроводи одлуке</div></div>
+ <div class="abs" id="c4" style="left:64px;top:1040px;width:952px;height:130px;border:4px dashed var(--p400);box-sizing:border-box;display:flex;align-items:center;padding:0 32px;gap:24px"><span class="mono" style="font-size:44px;color:var(--p400)">+</span><span class="disp" style="font-size:52px;color:var(--p700)">Општинско правобранилаштво</span></div>
+</div>
+
+<!-- s4 map -->
+<div class="scene" id="s4">
+ <div class="abs nad" style="left:64px;top:150px">Општина Кнић</div>
+ <svg class="abs" id="map" style="left:24px;top:215px" width="700" height="734" viewBox="0 0 1000 1049"></svg>
+ <div class="abs stat" id="k0" style="left:740px;top:300px"><div class="mono">36</div><div class="lbl">насеља</div></div>
+ <div class="abs stat" id="k1" style="left:740px;top:520px"><div class="mono">33</div><div class="lbl">месне<br>заједнице</div></div>
+ <div class="abs stat" id="k2" style="left:740px;top:770px"><div class="mono">413</div><div class="lbl">км²</div></div>
+ <div class="abs stat" id="k3" style="left:64px;top:1000px"><div class="mono" id="k3v">0</div><div class="lbl">становника · попис 2022.</div></div>
+ <div class="abs stat" id="k4" style="left:560px;top:1000px"><div class="mono" id="k4v" style="color:var(--red)">0</div><div class="lbl">бирача · избори 2026.</div></div>
+</div>
+
+<!-- s5 power map -->
+<div class="scene" id="s5">
+ <div class="abs nad" style="left:64px;top:150px">Мапа власти</div>
+ <div class="abs disp" id="s5t" style="left:64px;top:200px;width:952px;font-size:84px;color:var(--p900)"></div>
+ <div id="leg" class="abs" style="left:64px;top:310px;width:952px;display:flex;gap:30px;font-family:Inter;font-weight:600;font-size:24px;color:#414a6d">
+  <span id="lg0"><svg width="50" height="14"><line x1="0" y1="7" x2="50" y2="7" stroke="#253f87" stroke-width="5"/></svg> бира</span>
+  <span id="lg1"><svg width="50" height="14"><line x1="0" y1="7" x2="50" y2="7" stroke="#253f87" stroke-width="5" stroke-dasharray="10 8"/></svg> поставља / именује</span>
+  <span id="lg2"><svg width="50" height="14"><line x1="0" y1="7" x2="50" y2="7" stroke="#c0152f" stroke-width="5" stroke-dasharray="3 7"/></svg> контролише</span>
+ </div>
+ <svg id="g" class="abs" style="left:0;top:385px" width="1080" height="1000" viewBox="0 0 1080 1000"></svg>
+</div>
+
+<!-- s6 episodes -->
+<div class="scene" id="s6">
+ <div class="abs nad" style="left:64px;top:150px">Серија</div>
+ <div class="abs disp" id="s6t" style="left:64px;top:200px;font-size:96px;color:var(--p900)">15 епизода</div>
+ <div id="eps"></div>
+</div>
+
+<!-- s7 closing (dark) -->
+<div class="scene" id="s7" style="background:var(--p900)">
+ <div class="abs nad" style="left:64px;top:150px;color:#b7c4ee">Твоја општина · Како ради власт у Книћу</div>
+ <div class="abs disp" id="s7t" style="left:64px;top:520px;font-size:170px;color:#fff">Твоја<br>општина</div>
+ <div class="abs disp" id="s7a" style="left:64px;top:930px;font-size:62px;color:#b7c4ee">Кад знаш како ради,</div>
+ <div class="abs disp" id="s7b" style="left:64px;top:1005px;width:952px;font-size:62px;color:#fff">знаш и шта можеш да <span style="color:#ff8d9c">тражиш.</span></div>
+</div>
+
+<div class="scene" id="so">
+ <canvas id="logo" class="abs" width="1600" height="1600" style="left:140px;top:420px;width:800px;height:800px"></canvas>
+ <div class="abs disp" id="sod" style="left:0;right:0;top:1300px;text-align:center;font-size:64px;color:var(--p700)">Твоја општина · 00</div>
+</div>
+<div id="sub"><span id="subt"></span></div><div id="src"></div>

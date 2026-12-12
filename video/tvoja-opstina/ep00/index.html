@@ -1,0 +1,309 @@
+<!doctype html><html lang="sr-Cyrl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Oswald;src:url(assets/Oswald-var.woff2) format('woff2');font-weight:200 700}
+@font-face{font-family:Inter;src:url(assets/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:JBM;src:url(assets/JetBrainsMono-var.woff2) format('woff2');font-weight:100 800}
+:root{
+  --white:#ffffff;--s200:#f2f4fa;--s300:#e4e8f6;--l100:#e1e6f4;--l300:#7d8cbd;
+  --ink9:#0b0f1e;--ink6:#414a6d;--ink4:#5c678f;
+  --p900:#16265a;--p700:#253f87;--p400:#7e8bb5;--p200:#b7c4ee;--p100:#eaeefb;--ptx:#253f87;
+  --red:#c0152f;--redtx:#ac1129;--red100:#fbe8eb;
+}
+html,body{margin:0;padding:0;background:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--white);font-family:Inter,sans-serif;color:var(--ink9)}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.disp{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+.nad{font-family:Oswald,sans-serif;font-weight:500;font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:var(--ptx)}
+.mono{font-family:JBM,monospace;font-weight:500;font-feature-settings:"tnum"}
+.lbl{font-family:Inter;font-weight:600;font-size:30px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink6)}
+#sub{position:absolute;left:64px;right:64px;bottom:430px;text-align:center;font-family:Inter;font-weight:600;font-size:46px;line-height:1.25;color:var(--ink9)}
+#sub span{display:inline;padding:6px 14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#src{position:absolute;left:64px;right:64px;top:1530px;height:64px;background:var(--s300);display:flex;align-items:center;padding:0 22px;box-sizing:border-box;font-family:JBM;font-size:23px;color:var(--ink4);font-weight:500;white-space:nowrap;overflow:hidden}
+.grid{position:absolute;width:2px;background:var(--l100)}
+.tick{position:absolute;font-family:JBM;font-size:24px;color:var(--ink4);transform:translateX(-50%)}
+.cell{position:absolute;width:76px;height:76px;background:var(--s200)}
+.stepn{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:var(--p700);color:#fff;font-size:40px}
+</style></head><body><div id="stage"><style>
+.nav{position:absolute;left:64px;right:64px;top:96px;display:flex;gap:10px;z-index:5}
+.nav div{flex:1;height:10px;background:#e4e8f6}
+.nav div.on{background:#253f87}
+.tile{position:absolute;width:290px;height:290px;background:var(--p100);box-sizing:border-box;padding:28px}
+.tile .mono{font-size:34px;color:var(--p400)}
+.tile .disp{font-size:58px;color:var(--p900);position:absolute;left:28px;bottom:30px}
+.box{position:absolute;background:#fff;border:4px solid var(--p700);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.card{position:absolute;width:466px;height:300px;background:var(--s200);box-sizing:border-box;padding:30px 32px}
+.card .mono{font-size:38px;color:var(--p400)}
+.card .disp{font-size:60px;color:var(--p900);margin-top:26px}
+.card .ds{font-family:Inter;font-weight:500;font-size:30px;color:var(--ink6);margin-top:16px}
+.stat .mono{font-size:84px;color:var(--p900);line-height:1}
+.stat .lbl{font-size:26px;margin-top:8px}
+.nodeR{fill:#fff;stroke:#253f87;stroke-width:4}
+.nodeT{font-family:Oswald;font-weight:700;font-size:32px;text-transform:uppercase;fill:#16265a}
+.nodeS{font-family:Inter;font-weight:500;font-size:22px;fill:#414a6d}
+.edge{fill:none;stroke-width:5}
+.el{font-family:Inter;font-weight:700;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.ep{position:absolute;left:64px;width:952px;height:58px;display:flex;align-items:center;box-sizing:border-box;padding-left:20px;font-family:Inter;font-weight:600;font-size:34px;color:var(--ink9);background:var(--s200)}
+.ep .mono{width:80px;color:var(--p400);font-size:30px}
+</style>
+<div class="nav" id="nav"></div>
+
+<!-- s1 budget (dark) -->
+<div class="scene" id="s1" style="background:var(--p900)">
+ <div class="abs nad" id="s1n" style="left:64px;top:150px;color:#b7c4ee">Твоја општина · 00 · Шта је општина</div>
+ <div class="abs lbl" id="s1l" style="left:64px;top:470px;color:#b7c4ee">Буџет општине Кнић · 2026.</div>
+ <div class="abs mono" id="s1v" style="left:64px;top:530px;font-size:132px;color:#fff;letter-spacing:-.03em">0</div>
+ <div class="abs disp" id="s1d" style="left:64px;top:700px;font-size:64px;color:#fff">динара</div>
+ <div class="abs" id="s1x" style="left:64px;top:800px;width:952px;font-family:Inter;font-weight:500;font-size:30px;line-height:1.4;color:#b7c4ee">после другог ребаланса: приходи 647,1 мил. + неутрошена средства из ранијих година 47,0 мил.</div>
+ <div class="abs disp" id="s1q" style="left:64px;top:1010px;font-size:150px;color:#fff">Ко <span style="color:#ff8d9c">одлучује?</span></div>
+</div>
+
+<!-- s2 JLS -->
+<div class="scene" id="s2">
+ <div class="abs nad" style="left:64px;top:150px">Шта је општина</div>
+ <div class="abs disp" id="s2t" style="left:64px;top:210px;width:952px;font-size:96px;color:var(--p900)">Јединица<br>локалне самоуправе</div>
+ <div class="tile" id="s2a" style="left:64px;top:470px"><div class="mono">01</div><div class="disp">Имовина</div></div>
+ <div class="tile" id="s2b" style="left:395px;top:470px"><div class="mono">02</div><div class="disp">Буџет</div></div>
+ <div class="tile" id="s2c" style="left:726px;top:470px"><div class="mono">03</div><div class="disp">Органи</div></div>
+ <div class="abs lbl" id="s2l" style="left:64px;top:830px">Поверени послови</div>
+ <div class="box" id="s2r" style="left:64px;top:885px;width:380px;height:130px"><div class="disp" style="font-size:52px;color:var(--p900)">Република</div></div>
+ <svg class="abs" id="s2ar" style="left:444px;top:885px" width="192" height="130"><line x1="14" y1="65" x2="160" y2="65" stroke="#253f87" stroke-width="6"/><path d="M150,45 L176,65 L150,85" fill="none" stroke="#253f87" stroke-width="6"/></svg>
+ <div class="box" id="s2o" style="left:636px;top:885px;width:380px;height:130px;background:var(--p700);border-color:var(--p700)"><div class="disp" style="font-size:52px;color:#fff">Општина</div></div>
+ <div class="abs" id="s2e" style="left:64px;top:1060px;width:952px;height:120px;border:4px solid var(--red);box-sizing:border-box;display:flex;align-items:center;padding:0 30px;font-family:Inter;font-weight:600;font-size:38px;color:var(--ink9)"><span class="lbl" style="color:var(--redtx);margin-right:22px">нпр.</span>део инспекцијског надзора</div>
+</div>
+
+<!-- s3 organs -->
+<div class="scene" id="s3">
+ <div class="abs nad" style="left:64px;top:150px">Статут општине Кнић · чл. 25</div>
+ <div class="abs disp" id="s3t" style="left:64px;top:210px;font-size:110px;color:var(--p900)"><span style="color:var(--red)">4</span> органа општине</div>
+ <div class="card" id="c0" style="left:64px;top:400px"><div class="mono">01</div><div class="disp">Скупштина<br>општине</div><div class="ds">25 одборника</div></div>
+ <div class="card" id="c1" style="left:550px;top:400px"><div class="mono">02</div><div class="disp">Председник<br>општине</div><div class="ds">бира га Скупштина</div></div>
+ <div class="card" id="c2" style="left:64px;top:720px"><div class="mono">03</div><div class="disp">Општинско<br>веће</div><div class="ds">председник + 6 чланова</div></div>
+ <div class="card" id="c3" style="left:550px;top:720px"><div class="mono">04</div><div class="disp">Општинска<br>управа</div><div class="ds">спроводи одлуке</div></div>
+ <div class="abs" id="c4" style="left:64px;top:1040px;width:952px;height:130px;border:4px dashed var(--p400);box-sizing:border-box;display:flex;align-items:center;padding:0 32px;gap:24px"><span class="mono" style="font-size:44px;color:var(--p400)">+</span><span class="disp" style="font-size:52px;color:var(--p700)">Општинско правобранилаштво</span></div>
+</div>
+
+<!-- s4 map -->
+<div class="scene" id="s4">
+ <div class="abs nad" style="left:64px;top:150px">Општина Кнић</div>
+ <svg class="abs" id="map" style="left:24px;top:215px" width="700" height="734" viewBox="0 0 1000 1049"></svg>
+ <div class="abs stat" id="k0" style="left:740px;top:300px"><div class="mono">36</div><div class="lbl">насеља</div></div>
+ <div class="abs stat" id="k1" style="left:740px;top:520px"><div class="mono">33</div><div class="lbl">месне<br>заједнице</div></div>
+ <div class="abs stat" id="k2" style="left:740px;top:770px"><div class="mono">413</div><div class="lbl">км²</div></div>
+ <div class="abs stat" id="k3" style="left:64px;top:1000px"><div class="mono" id="k3v">0</div><div class="lbl">становника · попис 2022.</div></div>
+ <div class="abs stat" id="k4" style="left:560px;top:1000px"><div class="mono" id="k4v" style="color:var(--red)">0</div><div class="lbl">бирача · избори 2026.</div></div>
+</div>
+
+<!-- s5 power map -->
+<div class="scene" id="s5">
+ <div class="abs nad" style="left:64px;top:150px">Мапа власти</div>
+ <div class="abs disp" id="s5t" style="left:64px;top:200px;width:952px;font-size:84px;color:var(--p900)"></div>
+ <div id="leg" class="abs" style="left:64px;top:310px;width:952px;display:flex;gap:30px;font-family:Inter;font-weight:600;font-size:24px;color:#414a6d">
+  <span id="lg0"><svg width="50" height="14"><line x1="0" y1="7" x2="50" y2="7" stroke="#253f87" stroke-width="5"/></svg> бира</span>
+  <span id="lg1"><svg width="50" height="14"><line x1="0" y1="7" x2="50" y2="7" stroke="#253f87" stroke-width="5" stroke-dasharray="10 8"/></svg> поставља / именује</span>
+  <span id="lg2"><svg width="50" height="14"><line x1="0" y1="7" x2="50" y2="7" stroke="#c0152f" stroke-width="5" stroke-dasharray="3 7"/></svg> контролише</span>
+ </div>
+ <svg id="g" class="abs" style="left:0;top:385px" width="1080" height="1000" viewBox="0 0 1080 1000"></svg>
+</div>
+
+<!-- s6 episodes -->
+<div class="scene" id="s6">
+ <div class="abs nad" style="left:64px;top:150px">Серија</div>
+ <div class="abs disp" id="s6t" style="left:64px;top:200px;font-size:96px;color:var(--p900)">15 епизода</div>
+ <div id="eps"></div>
+</div>
+
+<!-- s7 closing (dark) -->
+<div class="scene" id="s7" style="background:var(--p900)">
+ <div class="abs nad" style="left:64px;top:150px;color:#b7c4ee">Твоја општина · Како ради власт у Книћу</div>
+ <div class="abs disp" id="s7t" style="left:64px;top:520px;font-size:170px;color:#fff">Твоја<br>општина</div>
+ <div class="abs disp" id="s7a" style="left:64px;top:930px;font-size:62px;color:#b7c4ee">Кад знаш како ради,</div>
+ <div class="abs disp" id="s7b" style="left:64px;top:1005px;width:952px;font-size:62px;color:#fff">знаш и шта можеш да <span style="color:#ff8d9c">тражиш.</span></div>
+</div>
+
+<div class="scene" id="so">
+ <canvas id="logo" class="abs" width="1600" height="1600" style="left:140px;top:420px;width:800px;height:800px"></canvas>
+ <div class="abs disp" id="sod" style="left:0;right:0;top:1300px;text-align:center;font-size:64px;color:var(--p700)">Твоја општина · 00</div>
+</div>
+<div id="sub"><span id="subt"></span></div><div id="src"></div>
+</div><script src="data.js"></script><script>const O=0.30, TAG=85.30, END=TAG+3.97+2.6;
+window.DURATION=END+O;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const fmt=n=>{const s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'−':'')+s;};
+const cnt=(t,a,d,v)=>fmt(v*eo(lin(t,a,a+d)));
+function fade(el,t,a,dur=.28,dy=36){const p=eo(lin(t,a,a+dur));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;}
+
+const SUBS=[
+ [0.00,4.93,'Општина Кнић ове године располаже са скоро 700 милиона динара.'],
+ [5.50,7.65,'Ко одлучује на шта ће тај новац да оде?'],
+ [8.64,11.27,'Општина је јединица локалне самоуправе.'],
+ [11.84,15.18,'Има своју имовину, свој буџет и своје органе.'],
+ [15.76,18.25,'А неке послове јој поверава и Република –'],
+ [18.53,20.71,'на пример, део инспекцијског надзора.'],
+ [21.16,23.86,'Према Статуту, има четири органа општине:'],
+ [24.27,30.13,'Скупштина општине, председник општине, Општинско веће и Општинска управа.'],
+ [30.54,32.99,'Уз њих је и Општинско правобранилаштво.'],
+ [33.44,37.85,'Кнић има 36 насеља и 33 месне заједнице,'],
+ [38.10,41.14,'на 413 квадратних километара.'],
+ [41.56,47.86,'По попису из 2022, овде живи 11.729 људи.'],
+ [48.26,54.01,'На последњим изборима, на бирачком списку било је 10.221 бирач.'],
+ [54.42,58.98,'Грађани непосредно бирају само одборнике и савете месних заједница.'],
+ [59.44,62.19,'Председника општине, веће, директоре –'],
+ [62.44,65.54,'бира или поставља неко кога смо ми изабрали.'],
+ [65.95,68.02,'Зато правимо мапу власти.'],
+ [68.37,72.49,'Ко кога бира. Ко кога поставља. Ко кога контролише.'],
+ [72.94,78.98,'У 15 епизода – од избора до буџета, од Скупштине до твоје месне заједнице.'],
+ [79.42,81.00,'Ово је Твоја општина.'],
+ [81.33,84.86,'Кад знаш како ради, знаш и шта можеш да тражиш.'],
+ [TAG+0.28,TAG+1.37,'Ви одлучујете –'],[TAG+2.00,TAG+3.68,'Кнић без рудника.']];
+const SC=[['s1',-9,8.35],['s2',8.35,20.95],['s3',20.95,33.2],['s4',33.2,54.2],['s5',54.2,72.75],['s6',72.75,79.25],['s7',79.25,TAG-0.25],['so',TAG-0.25,999]];
+const SRC={
+ s1:'Извор: Сл. гласник општине Кнић 26/2026 (10.11.2026), чл. 2',
+ s2:'Извор: Статут општине Кнић, чл. 17–18 (Сл. гл. 1/2019)',
+ s3:'Извор: Статут општине Кнић, чл. 25, 52, 56',
+ s4:t=>t<41.4?'Извор: Статут чл. 3 · Сл. гл. 16/2019 (МЗ) · Сл. гл. 4/2022 (км²)':'Извор: РЗС, попис 2022. · РИК, избори 25.10.2026.',
+ s5:'Извор: Статут општине Кнић, чл. 37, 52, 56, 58, 72, 103',
+};
+const DARK={s1:1,s7:1};
+const NOSUB={s7:1};
+const NAV={s1:0,s7:0,so:0};
+
+// ---- nav ----
+$('nav').innerHTML=Array.from({length:15},(_,i)=>`<div class="${i===0?'on':''}"></div>`).join('');
+
+// ---- map ----
+(function(){let h=`<path d="${MAPD.opstina}" fill="#f2f4fa" stroke="none"/>`;
+ MAPD.nas.forEach((n,i)=>h+=`<path class="nas" d="${n.d}" fill="#f2f4fa" stroke="#b7c4ee" stroke-width="3"/>`);
+ h+=`<path d="${MAPD.jezero}" fill="#b7c4ee" stroke="none"/>`;
+ h+=`<path id="opo" d="${MAPD.opstina}" fill="none" stroke="#253f87" stroke-width="5"/>`;
+ $('map').innerHTML=h;})();
+const NASL=[...document.querySelectorAll('#map .nas')];
+let NX=null; // wave order west→east, computed once visible
+
+// ---- power map ----
+const N={
+ gr:{x:540,y:60,w:520,t:'Грађани',s:'бирачи'},
+ so:{x:400,y:270,w:480,t:'Скупштина',s:'25 одборника'},
+ mz:{x:880,y:270,w:270,t:'Савети МЗ',s:'месне заједнице'},
+ dir:{x:170,y:490,w:250,t:'Директори',s:'ЈП и установе'},
+ po:{x:480,y:490,w:300,t:'Председник',s:'општине'},
+ ov:{x:850,y:490,w:330,t:'Општинско веће',s:'председник + 6'},
+ nu:{x:560,y:710,w:300,t:'Начелник',s:'Општинске управе'},
+ pr:{x:890,y:710,w:290,t:'Правобранилац',s:'заступа општину'},
+ ou:{x:560,y:910,w:440,t:'Општинска управа',s:'запослени, решења'},
+};
+const E=[['gr','so','b','бирају'],['gr','mz','b','бирају'],['so','dir','d','именује'],['so','po','b','бира'],['so','ov','b','бира'],
+ ['ov','nu','d','поставља'],['ov','pr','d','поставља'],['nu','ou','b','руководи'],['so','po','k','разрешава']];
+function box(k){const n=N[k];return {l:n.x-n.w/2,r:n.x+n.w/2,t:n.y-50,b:n.y+50};}
+function edge(a,b,type,lab,i){const A=box(a),B=box(b);const off=type==='k'?-90:0;const x1=N[a].x+off+(b==='dir'?-150:(b==='ov'?150:(b==='po'&&type!=='k'?40:0))),y1=A.b,x2=N[b].x+off,y2=B.t;
+ const my=(y1+y2)/2;const col=type==='k'?'#c0152f':'#253f87';const da=type==='d'?'12 9':(type==='k'?'3 8':'none');
+ const p=`M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2-14}`;
+ return `<g class="eg" id="e${i}"><path class="edge" d="${p}" stroke="${col}" stroke-dasharray="${da}"/><path d="M${x2-10},${y2-18} L${x2},${y2-2} L${x2+10},${y2-18}" fill="none" stroke="${col}" stroke-width="5"/>`+
+ (lab?`<text class="el" x="${(x1+x2)/2}" y="${my+7}" text-anchor="middle" fill="${col}" stroke="#fff" stroke-width="8" paint-order="stroke">${lab}</text>`:'')+`</g>`;}
+(function(){let h='';E.forEach((e,i)=>h+=edge(...e,i));
+ Object.entries(N).forEach(([k,n])=>{h+=`<g class="nd" id="n_${k}"><rect class="nodeR" x="${n.x-n.w/2}" y="${n.y-50}" width="${n.w}" height="100"/><text class="nodeT" x="${n.x}" y="${n.y+2}" text-anchor="middle">${n.t}</text><text class="nodeS" x="${n.x}" y="${n.y+34}" text-anchor="middle">${n.s}</text></g>`;});
+ $('g').innerHTML=h;})();
+// node appear times
+const NT={gr:54.5,so:55.9,mz:57.3,po:59.5,ov:60.5,dir:61.3,nu:62.5,pr:63.0,ou:63.5};
+// edge appear times (index in E)
+const ET=[55.9,57.3,61.3,59.5,60.5,62.5,63.0,63.5,71.1];
+
+// ---- episodes ----
+const EPS=['Шта је општина','Избори','Од гласа до мандата','Конститутивна седница','Скупштина општине','Председник општине','Општинско веће','Управа и правобранилаштво','Буџет','Предузећа и установе','Имовина, планови, набавке','Месне заједнице','Грађани у игри','Ко контролише власт','Првих 100 дана'];
+$('eps').innerHTML=EPS.map((e,i)=>`<div class="ep" id="ep${i}" style="top:${340+i*66}px"><span class="mono">${String(i).padStart(2,'0')}</span>${e}</div>`).join('');
+const EPH=[[1,74.6],[8,75.5],[4,76.4],[11,77.6]];
+
+const LOGO=new Image();LOGO.src='assets/logo.png';
+function drawLogo(t){
+ const c=$('logo'),x=c.getContext('2d');const W=c.width,cx=W/2,cy=W/2;x.clearRect(0,0,W,W);
+ if(!LOGO.complete)return;const sc=W/447;
+ const pc=eo(lin(t,TAG-0.25,TAG+0.35));
+ x.save();x.globalAlpha=pc;x.beginPath();x.arc(cx,cy,140*sc,0,Math.PI*2);x.clip();x.drawImage(LOGO,0,(1-pc)*30,W,W);x.restore();
+ const a1=eio(lin(t,TAG+0.20,TAG+1.45));
+ if(a1>0){x.save();x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,W,Math.PI-0.06,Math.PI-0.06+(Math.PI+0.12)*a1,false);x.closePath();x.arc(cx,cy,140*sc,0,Math.PI*2,true);x.clip('evenodd');x.drawImage(LOGO,0,0,W,W);x.restore();}
+ const a2=eio(lin(t,TAG+1.95,TAG+3.70));
+ if(a2>0){x.save();x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,W,Math.PI+0.06,Math.PI+0.06-(Math.PI+0.12)*a2,true);x.closePath();x.arc(cx,cy,140*sc,0,Math.PI*2,true);x.clip('evenodd');x.drawImage(LOGO,0,0,W,W);x.restore();}
+}
+
+
+let lastScene=null;
+window.render=function(vt){
+ const t=vt-O;
+ let cur=SC.find(s=>t>=s[1]&&t<s[2])[0];
+ if(cur!==lastScene){document.querySelectorAll('.scene').forEach(e=>e.style.display='none');$(cur).style.display='block';lastScene=cur;}
+ const s=NOSUB[cur]?null:SUBS.find(x=>t>=x[0]-0.05&&t<x[1]+0.25);
+ const sub=$('subt');sub.textContent=s?s[2]:'';
+ const dark=DARK[cur];
+ sub.style.color=dark?'#ffffff':(cur==='so'?'#16265a':'#0b0f1e');
+ sub.style.background=dark?'rgba(22,38,90,0)':'rgba(255,255,255,.92)';
+ $('sub').style.display=s?'block':'none';
+ let src=SRC[cur];if(typeof src==='function')src=src(t);
+ $('src').style.display=src?'flex':'none';if(src)$('src').textContent=src;
+ $('nav').style.display=(DARK[cur]||cur==='so')?'none':'flex';
+
+ if(cur==='s1'){
+  fade($('s1n'),t,-0.2);fade($('s1l'),t,0.1);
+  $('s1v').textContent=cnt(t,0.3,3.4,694079105);fade($('s1v'),t,0.2);
+  fade($('s1d'),t,3.3);fade($('s1x'),t,3.8);
+  const q=eo(lin(t,5.5,5.85));$('s1q').style.opacity=q;$('s1q').style.transform=`scale(${0.9+0.1*q})`;$('s1q').style.transformOrigin='left center';
+ }
+ if(cur==='s2'){
+  fade($('s2t'),t,8.6);
+  fade($('s2a'),t,12.4);fade($('s2b'),t,13.3);fade($('s2c'),t,14.3);
+  fade($('s2l'),t,15.8);fade($('s2r'),t,16.2);
+  const a=eo(lin(t,16.9,17.4));$('s2ar').style.opacity=a;$('s2ar').style.clipPath=`inset(0 ${(1-a)*100}% 0 0)`;
+  fade($('s2o'),t,17.3);fade($('s2e'),t,18.6);
+ }
+ if(cur==='s3'){
+  fade($('s3t'),t,21.2);
+  [24.27,25.84,27.34,28.78].forEach((a,i)=>fade($('c'+i),t,a));
+  fade($('c4'),t,30.6);
+ }
+ if(cur==='s4'){
+  if(!NX){NX=NASL.map((e,i)=>{const b=e.getBBox();return [b.x+b.width/2+0.3*(b.y+b.height/2),i];}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
+  $('map').style.opacity=eo(lin(t,33.2,33.6));
+  NX.forEach((ix,j)=>{const a=33.5+j*0.06;const p=lin(t,a,a+0.25);
+   const hi=p*(1-0.6*lin(t,36.5,37.5));NASL[ix].setAttribute('fill',`rgba(37,63,135,${0.08+0.35*hi})`);
+   NASL[ix].setAttribute('stroke',p>0?'#ffffff':'#b7c4ee');});
+  const ow=lin(t,38.1,38.8);$('opo').setAttribute('stroke-width',5+7*Math.sin(Math.PI*ow));
+  fade($('k0'),t,33.5);fade($('k1'),t,35.5);fade($('k2'),t,38.3);
+  fade($('k3'),t,41.6);$('k3v').textContent=cnt(t,43.2,2.2,11729);
+  fade($('k4'),t,48.3);$('k4v').textContent=cnt(t,50.0,2.4,10221);
+ }
+ if(cur==='s5'){
+  let ttl,red='';
+  if(t<59.4)ttl='Грађани бирају <span style="color:#c0152f">непосредно</span>';
+  else if(t<65.9)ttl='Остале бирају изабрани';
+  else if(t<68.3)ttl='Мапа власти';
+  else if(t<69.6)ttl='Ко кога бира';
+  else if(t<71.0)ttl='Ко кога поставља';
+  else ttl='Ко кога контролише';
+  if($('s5t').innerHTML!==ttl)$('s5t').innerHTML=ttl;
+  const tb=[54.4,59.44,65.95,68.37,69.65,71.09].filter(x=>t>=x).pop()||54.4;fade($('s5t'),t,tb,.22,20);
+  fade($('leg'),t,65.95);
+  // focus mode by edge type
+  const mode=t>=71.09?'k':t>=69.65?'d':t>=68.37?'b':null;
+  $('lg0').style.opacity=!mode||mode==='b'?1:.3;$('lg1').style.opacity=!mode||mode==='d'?1:.3;$('lg2').style.opacity=!mode||mode==='k'?1:.3;
+  Object.keys(N).forEach(k=>{const e=$('n_'+k);const p=eo(lin(t,NT[k],NT[k]+0.3));
+   e.style.opacity=p*(mode&&!E.some(x=>x[2]===mode&&(x[0]===k||x[1]===k))?0.25:1);
+   e.style.transform=`translateY(${(1-p)*20}px)`;
+   const r=e.querySelector('rect');
+   const direct=(k==='so'||k==='mz')&&t<59.4&&t>=55.9;
+   r.style.fill=direct?'#eaeefb':'#fff';});
+  E.forEach((x,i)=>{const p=eo(lin(t,ET[i],ET[i]+0.35));$('e'+i).style.opacity=p*(mode&&x[2]!==mode?0.15:1);});
+ }
+ if(cur==='s6'){
+  fade($('s6t'),t,72.9);
+  EPS.forEach((_,i)=>{const e=$('ep'+i);fade(e,t,73.0+i*0.08,.25,20);
+   const h=EPH.find(x=>x[0]===i);const on=i===0||(h&&t>=h[1]);
+   e.style.background=i===0?'#253f87':(on?'#eaeefb':'#f2f4fa');e.style.color=i===0?'#fff':'#0b0f1e';
+   e.style.boxShadow=(h&&t>=h[1])?'inset 8px 0 0 #253f87':'none';});
+ }
+ if(cur==='s7'){fade($('s7t'),t,79.4,.4);fade($('s7a'),t,81.3);fade($('s7b'),t,82.8);}
+ if(cur==='so'){drawLogo(t);$('sod').style.opacity=eo(lin(t,TAG+3.9,TAG+4.4));}
+};
+window.ready=Promise.all([document.fonts.ready,new Promise(r=>{if(LOGO.complete)r();else LOGO.onload=r;})]);
+</script></body></html>
