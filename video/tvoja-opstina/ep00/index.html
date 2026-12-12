@@ -30,6 +30,8 @@ html,body{margin:0;padding:0;background:#fff}
 .tile{position:absolute;width:290px;height:290px;background:var(--p100);box-sizing:border-box;padding:28px}
 .tile .mono{font-size:34px;color:var(--p400)}
 .tile .disp{font-size:58px;color:var(--p900);position:absolute;left:28px;bottom:30px}
+.tile2{position:absolute;left:650px;width:366px;height:100px;background:var(--p100);box-sizing:border-box;padding:0 24px;display:flex;align-items:center;gap:22px;font-family:Oswald;font-weight:700;font-size:50px;text-transform:uppercase;color:var(--p900)}
+.tile2 .mono{font-size:28px;color:var(--p400);font-weight:500}
 .box{position:absolute;background:#fff;border:4px solid var(--p700);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center}
 .card{position:absolute;width:466px;height:300px;background:var(--s200);box-sizing:border-box;padding:30px 32px}
 .card .mono{font-size:38px;color:var(--p400)}
@@ -50,7 +52,7 @@ html,body{margin:0;padding:0;background:#fff}
 <!-- s1 budget (dark) -->
 <div class="scene" id="s1" style="background:var(--p900)">
  <div class="abs nad" id="s1n" style="left:64px;top:150px;color:#b7c4ee">Твоја општина · 00 · Шта је општина</div>
- <div class="abs lbl" id="s1l" style="left:64px;top:470px;color:#b7c4ee">Буџет општине Кнић · 2026.</div>
+ <div class="abs lbl" id="s1l" style="left:64px;top:470px;color:#b7c4ee">Буџет општине Кнић за 2026. годину</div>
  <div class="abs mono" id="s1v" style="left:64px;top:530px;font-size:132px;color:#fff;letter-spacing:-.03em">0</div>
  <div class="abs disp" id="s1d" style="left:64px;top:700px;font-size:64px;color:#fff">динара</div>
  <div class="abs" id="s1x" style="left:64px;top:800px;width:952px;font-family:Inter;font-weight:500;font-size:30px;line-height:1.4;color:#b7c4ee">после другог ребаланса: приходи 647,1 мил. + неутрошена средства из ранијих година 47,0 мил.</div>
@@ -61,14 +63,15 @@ html,body{margin:0;padding:0;background:#fff}
 <div class="scene" id="s2">
  <div class="abs nad" style="left:64px;top:150px">Шта је општина</div>
  <div class="abs disp" id="s2t" style="left:64px;top:210px;width:952px;font-size:96px;color:var(--p900)">Јединица<br>локалне самоуправе</div>
- <div class="tile" id="s2a" style="left:64px;top:470px"><div class="mono">01</div><div class="disp">Имовина</div></div>
- <div class="tile" id="s2b" style="left:395px;top:470px"><div class="mono">02</div><div class="disp">Буџет</div></div>
- <div class="tile" id="s2c" style="left:726px;top:470px"><div class="mono">03</div><div class="disp">Органи</div></div>
- <div class="abs lbl" id="s2l" style="left:64px;top:830px">Поверени послови</div>
- <div class="box" id="s2r" style="left:64px;top:885px;width:380px;height:130px"><div class="disp" style="font-size:52px;color:var(--p900)">Република</div></div>
- <svg class="abs" id="s2ar" style="left:444px;top:885px" width="192" height="130"><line x1="14" y1="65" x2="160" y2="65" stroke="#253f87" stroke-width="6"/><path d="M150,45 L176,65 L150,85" fill="none" stroke="#253f87" stroke-width="6"/></svg>
- <div class="box" id="s2o" style="left:636px;top:885px;width:380px;height:130px;background:var(--p700);border-color:var(--p700)"><div class="disp" style="font-size:52px;color:#fff">Општина</div></div>
- <div class="abs" id="s2e" style="left:64px;top:1060px;width:952px;height:120px;border:4px solid var(--red);box-sizing:border-box;display:flex;align-items:center;padding:0 30px;font-family:Inter;font-weight:600;font-size:38px;color:var(--ink9)"><span class="lbl" style="color:var(--redtx);margin-right:22px">нпр.</span>део инспекцијског надзора</div>
+ <svg class="abs" id="smap" style="left:10px;top:430px" width="686" height="900" viewBox="0 0 900 1180"></svg>
+ <div class="tile2" id="s2a" style="top:470px"><span class="mono">01</span>Имовина</div>
+ <div class="tile2" id="s2b" style="top:590px"><span class="mono">02</span>Буџет</div>
+ <div class="tile2" id="s2c" style="top:710px"><span class="mono">03</span>Органи</div>
+ <div class="abs lbl" id="s2l" style="left:650px;top:860px;font-size:24px">Поверени послови</div>
+ <div class="box" id="s2r" style="left:650px;top:900px;width:366px;height:90px"><div class="disp" style="font-size:44px;color:var(--p900)">Република</div></div>
+ <svg class="abs" id="s2ar" style="left:803px;top:990px" width="60" height="70"><line x1="30" y1="6" x2="30" y2="54" stroke="#253f87" stroke-width="6"/><path d="M14,42 L30,60 L46,42" fill="none" stroke="#253f87" stroke-width="6"/></svg>
+ <div class="box" id="s2o" style="left:650px;top:1060px;width:366px;height:90px;background:var(--p700);border-color:var(--p700)"><div class="disp" style="font-size:44px;color:#fff">Општина</div></div>
+ <div class="abs" id="s2e" style="left:650px;top:1175px;width:366px;border:4px solid var(--p700);box-sizing:border-box;padding:16px 20px;font-family:Inter;font-weight:600;font-size:30px;line-height:1.25;color:var(--ink9)"><span class="lbl" style="font-size:22px;color:var(--ptx)">нпр.</span><br>део инспекцијског надзора</div>
 </div>
 
 <!-- s3 organs -->
@@ -125,7 +128,7 @@ html,body{margin:0;padding:0;background:#fff}
  <div class="abs disp" id="sod" style="left:0;right:0;top:1300px;text-align:center;font-size:64px;color:var(--p700)">Твоја општина · 00</div>
 </div>
 <div id="sub"><span id="subt"></span></div><div id="src"></div>
-</div><script src="data.js"></script><script>const O=0.30, TAG=85.30, END=TAG+3.97+2.6;
+</div><script src="geo2.js"></script><script>const O=0.30, TAG=85.30, END=TAG+3.97+2.6;
 window.DURATION=END+O;
 const $=id=>document.getElementById(id);
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -162,9 +165,9 @@ const SUBS=[
 const SC=[['s1',-9,8.35],['s2',8.35,20.95],['s3',20.95,33.2],['s4',33.2,54.2],['s5',54.2,72.75],['s6',72.75,79.25],['s7',79.25,TAG-0.25],['so',TAG-0.25,999]];
 const SRC={
  s1:'Извор: Сл. гласник општине Кнић 26/2026 (10.11.2026), чл. 2',
- s2:'Извор: Статут општине Кнић, чл. 17–18 (Сл. гл. 1/2019)',
+ s2:'Извор: Статут општине Кнић, чл. 17–18 · мапа: РГЗ (Геосрбија)',
  s3:'Извор: Статут општине Кнић, чл. 25, 52, 56',
- s4:t=>t<41.4?'Извор: Статут чл. 3 · Сл. гл. 16/2019 (МЗ) · Сл. гл. 4/2022 (км²)':'Извор: РЗС, попис 2022. · РИК, избори 25.10.2026.',
+ s4:t=>t<41.4?'Извор: Статут чл. 3 · Сл. гл. 16/2019, 4/2022 · мапа: РГЗ':'Извор: РЗС, попис 2022. · РИК, избори 25.10.2026.',
  s5:'Извор: Статут општине Кнић, чл. 37, 52, 56, 58, 72, 103',
 };
 const DARK={s1:1,s7:1};
@@ -174,14 +177,25 @@ const NAV={s1:0,s7:0,so:0};
 // ---- nav ----
 $('nav').innerHTML=Array.from({length:15},(_,i)=>`<div class="${i===0?'on':''}"></div>`).join('');
 
-// ---- map ----
-(function(){let h=`<path d="${MAPD.opstina}" fill="#f2f4fa" stroke="none"/>`;
- MAPD.nas.forEach((n,i)=>h+=`<path class="nas" d="${n.d}" fill="#f2f4fa" stroke="#b7c4ee" stroke-width="3"/>`);
- h+=`<path d="${MAPD.jezero}" fill="#b7c4ee" stroke="none"/>`;
- h+=`<path id="opo" d="${MAPD.opstina}" fill="none" stroke="#253f87" stroke-width="5"/>`;
- $('map').innerHTML=h;})();
+// ---- Knić map (RGZ: naselja + MZ) ----
+(function(){let h=`<path d="${KN2.opstina}" fill="#f2f4fa" stroke="none"/>`;
+ KN2.nas.forEach(n=>h+=`<path class="nas" d="${n.d}" fill="#f2f4fa" stroke="#b7c4ee" stroke-width="3"/>`);
+ h+='<g id="mzg" opacity="0">';KN2.mz.forEach((n,i)=>h+=`<path class="mz" d="${n.d}" fill="${i%2?'#eaeefb':'#d6ddf3'}" stroke="#253f87" stroke-width="3.5"/>`);h+='</g>';
+ h+=`<path d="${KN2.jezero}" fill="#7e8bb5" stroke="none"/>`;
+ h+=`<path id="opo" d="${KN2.opstina}" fill="none" stroke="#253f87" stroke-width="5"/>`;
+ $('map').setAttribute('viewBox',`0 0 ${KN2.w} ${KN2.h}`);$('map').innerHTML=h;})();
 const NASL=[...document.querySelectorAll('#map .nas')];
 let NX=null; // wave order west→east, computed once visible
+// ---- Serbia map ----
+(function(){let h=`<path d="${SRB2.kos}" fill="#e4e8f6" stroke="none"/>`;
+ h+='<g id="munz">'+SRB2.mun.map(d=>`<path d="${d}" fill="#e4e8f6" stroke="#ffffff" stroke-width="1.6"/>`).join('')+'</g>';
+ h+=`<path id="sout" d="${SRB2.out}" fill="none" stroke="#7e8bb5" stroke-width="2.5"/>`;
+ h+=`<path id="skn" d="${SRB2.knic}" fill="#c0152f" stroke="#ffffff" stroke-width="2" opacity="0"/>`;
+ const [x,y]=SRB2.kc;
+ h+=`<circle id="sring" cx="${x}" cy="${y}" r="40" fill="none" stroke="#c0152f" stroke-width="4" opacity="0"/>`;
+ h+=`<g id="slab" opacity="0"><line x1="${x+18}" y1="${y}" x2="${x+120}" y2="${y}" stroke="#c0152f" stroke-width="4"/><text x="${x+130}" y="${y+16}" font-family="Oswald" font-weight="700" font-size="50" fill="#ac1129" stroke="#fff" stroke-width="10" paint-order="stroke">КНИЋ</text></g>`;
+ $('smap').innerHTML=h;})();
+const MUNP=[...document.querySelectorAll('#munz path')];
 
 // ---- power map ----
 const N={
@@ -252,9 +266,15 @@ window.render=function(vt){
  }
  if(cur==='s2'){
   fade($('s2t'),t,8.6);
-  fade($('s2a'),t,12.4);fade($('s2b'),t,13.3);fade($('s2c'),t,14.3);
+  $('smap').style.opacity=eo(lin(t,8.6,9.1));
+  const k=eo(lin(t,9.8,10.2));$('skn').setAttribute('opacity',k);$('slab').setAttribute('opacity',eo(lin(t,10.2,10.5)));
+  const rp=lin(t,9.8,11.0);$('sring').setAttribute('opacity',rp>0&&rp<1?(1-rp):0);$('sring').setAttribute('r',20+90*eo(rp));
+  fade($('s2a'),t,12.4,.28,20);fade($('s2b'),t,13.3,.28,20);fade($('s2c'),t,14.3,.28,20);
+  const rep=eo(lin(t,15.8,16.3));
+  MUNP.forEach(p=>p.setAttribute('fill',rep>0?`rgb(${Math.round(228-(228-200)*rep)},${Math.round(232-(232-210)*rep)},${Math.round(246-(246-240)*rep)})`:'#e4e8f6'));
+  $('sout').setAttribute('stroke',rep>0?'#253f87':'#7e8bb5');$('sout').setAttribute('stroke-width',2.5+3.5*rep);
   fade($('s2l'),t,15.8);fade($('s2r'),t,16.2);
-  const a=eo(lin(t,16.9,17.4));$('s2ar').style.opacity=a;$('s2ar').style.clipPath=`inset(0 ${(1-a)*100}% 0 0)`;
+  const a=eo(lin(t,16.9,17.3));$('s2ar').style.opacity=a;$('s2ar').style.clipPath=`inset(0 0 ${(1-a)*100}% 0)`;
   fade($('s2o'),t,17.3);fade($('s2e'),t,18.6);
  }
  if(cur==='s3'){
@@ -265,9 +285,10 @@ window.render=function(vt){
  if(cur==='s4'){
   if(!NX){NX=NASL.map((e,i)=>{const b=e.getBBox();return [b.x+b.width/2+0.3*(b.y+b.height/2),i];}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);}
   $('map').style.opacity=eo(lin(t,33.2,33.6));
-  NX.forEach((ix,j)=>{const a=33.5+j*0.06;const p=lin(t,a,a+0.25);
-   const hi=p*(1-0.6*lin(t,36.5,37.5));NASL[ix].setAttribute('fill',`rgba(37,63,135,${0.08+0.35*hi})`);
+  NX.forEach((ix,j)=>{const a=33.5+j*0.045;const p=lin(t,a,a+0.25);
+   const hi=p*(1-0.6*lin(t,35.0,35.5));NASL[ix].setAttribute('fill',`rgba(37,63,135,${0.08+0.35*hi})`);
    NASL[ix].setAttribute('stroke',p>0?'#ffffff':'#b7c4ee');});
+  $('mzg').setAttribute('opacity',eo(lin(t,35.5,36.1)));
   const ow=lin(t,38.1,38.8);$('opo').setAttribute('stroke-width',5+7*Math.sin(Math.PI*ow));
   fade($('k0'),t,33.5);fade($('k1'),t,35.5);fade($('k2'),t,38.3);
   fade($('k3'),t,41.6);$('k3v').textContent=cnt(t,43.2,2.2,11729);

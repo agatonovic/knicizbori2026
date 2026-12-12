@@ -35,9 +35,9 @@ const SUBS=[
 const SC=[['s1',-9,8.35],['s2',8.35,20.95],['s3',20.95,33.2],['s4',33.2,54.2],['s5',54.2,72.75],['s6',72.75,79.25],['s7',79.25,TAG-0.25],['so',TAG-0.25,999]];
 const SRC={
  s1:'Извор: Сл. гласник општине Кнић 26/2026 (10.11.2026), чл. 2',
- s2:'Извор: Статут општине Кнић, чл. 17–18 (Сл. гл. 1/2019)',
+ s2:'Извор: Статут општине Кнић, чл. 17–18 · мапа: РГЗ (Геосрбија)',
  s3:'Извор: Статут општине Кнић, чл. 25, 52, 56',
- s4:t=>t<41.4?'Извор: Статут чл. 3 · Сл. гл. 16/2019 (МЗ) · Сл. гл. 4/2022 (км²)':'Извор: РЗС, попис 2022. · РИК, избори 25.10.2026.',
+ s4:t=>t<41.4?'Извор: Статут чл. 3 · Сл. гл. 16/2019, 4/2022 · мапа: РГЗ':'Извор: РЗС, попис 2022. · РИК, избори 25.10.2026.',
  s5:'Извор: Статут општине Кнић, чл. 37, 52, 56, 58, 72, 103',
 };
 const DARK={s1:1,s7:1};
@@ -47,14 +47,25 @@ const NAV={s1:0,s7:0,so:0};
 // ---- nav ----
 $('nav').innerHTML=Array.from({length:15},(_,i)=>`<div class="${i===0?'on':''}"></div>`).join('');
 
-// ---- map ----
-(function(){let h=`<path d="${MAPD.opstina}" fill="#f2f4fa" stroke="none"/>`;
- MAPD.nas.forEach((n,i)=>h+=`<path class="nas" d="${n.d}" fill="#f2f4fa" stroke="#b7c4ee" stroke-width="3"/>`);
- h+=`<path d="${MAPD.jezero}" fill="#b7c4ee" stroke="none"/>`;
- h+=`<path id="opo" d="${MAPD.opstina}" fill="none" stroke="#253f87" stroke-width="5"/>`;
- $('map').innerHTML=h;})();
+// ---- Knić map (RGZ: naselja + MZ) ----
+(function(){let h=`<path d="${KN2.opstina}" fill="#f2f4fa" stroke="none"/>`;
+ KN2.nas.forEach(n=>h+=`<path class="nas" d="${n.d}" fill="#f2f4fa" stroke="#b7c4ee" stroke-width="3"/>`);
+ h+='<g id="mzg" opacity="0">';KN2.mz.forEach((n,i)=>h+=`<path class="mz" d="${n.d}" fill="${i%2?'#eaeefb':'#d6ddf3'}" stroke="#253f87" stroke-width="3.5"/>`);h+='</g>';
+ h+=`<path d="${KN2.jezero}" fill="#7e8bb5" stroke="none"/>`;
+ h+=`<path id="opo" d="${KN2.opstina}" fill="none" stroke="#253f87" stroke-width="5"/>`;
+ $('map').setAttribute('viewBox',`0 0 ${KN2.w} ${KN2.h}`);$('map').innerHTML=h;})();
 const NASL=[...document.querySelectorAll('#map .nas')];
 let NX=null; // wave order west→east, computed once visible
+// ---- Serbia map ----
+(function(){let h=`<path d="${SRB2.kos}" fill="#e4e8f6" stroke="none"/>`;
+ h+='<g id="munz">'+SRB2.mun.map(d=>`<path d="${d}" fill="#e4e8f6" stroke="#ffffff" stroke-width="1.6"/>`).join('')+'</g>';
+ h+=`<path id="sout" d="${SRB2.out}" fill="none" stroke="#7e8bb5" stroke-width="2.5"/>`;
+ h+=`<path id="skn" d="${SRB2.knic}" fill="#c0152f" stroke="#ffffff" stroke-width="2" opacity="0"/>`;
+ const [x,y]=SRB2.kc;
+ h+=`<circle id="sring" cx="${x}" cy="${y}" r="40" fill="none" stroke="#c0152f" stroke-width="4" opacity="0"/>`;
+ h+=`<g id="slab" opacity="0"><line x1="${x+18}" y1="${y}" x2="${x+120}" y2="${y}" stroke="#c0152f" stroke-width="4"/><text x="${x+130}" y="${y+16}" font-family="Oswald" font-weight="700" font-size="50" fill="#ac1129" stroke="#fff" stroke-width="10" paint-order="stroke">КНИЋ</text></g>`;
+ $('smap').innerHTML=h;})();
+const MUNP=[...document.querySelectorAll('#munz path')];
 
 // ---- power map ----
 const N={
