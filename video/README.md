@@ -35,7 +35,7 @@ python3 srt.py main.js TAG out/knic-…-v1.srt
 Ovo je kanonski postupak po kom su rađene epizode 01–04 „Изборна аналитика“ (okt. 2026), ep05 „Резултати по местима“ (okt. 2026) i ep06 „Центар за социјални рад“ (dec. 2026, govor odbornice + VO). Svaki novi video radi se ISTIM postupkom, da bi serija bila vizuelno i zvučno konzistentna. Ne izmišljaj novi stil, nove fontove, boje ili drugačiji outro.
 
 ## KIT JE U REPOU – kreni odatle
-Sve datoteke (skripte, fontovi, logo, logo Studentske liste, muzika „Тих пут“, tag glas za outro, mape Knića i Srbije, izvorni kod i objavljeni fajlovi epizoda 01–04) su u repou **`agatonovic/knicizbori2026`, folder `video/`** (tamošnji README.md = ovo uputstvo + mapa foldera).
+Sve datoteke (skripte, fontovi, logo, logo Studentske liste, muzika „Тих пут“, tag glas za outro, mape Knića i Srbije, izvorni kod i objavljeni fajlovi epizoda 01–06) su u repou **`agatonovic/knicizbori2026`, folder `video/`** (tamošnji README.md = ovo uputstvo + mapa foldera).
 1. Ako repo nije u sesiji: `add_repo` (owner agatonovic, repo knicizbori2026; access push ako treba commit), pa clone.
 2. Nova epizoda:
 ```bash
@@ -43,7 +43,7 @@ mkdir -p epNN/out epNN/audio && cd epNN
 cp -r <repo>/video/kit/assets . && cp <repo>/video/kit/audio/* audio/ && cp <repo>/video/kit/data/* .
 cp <repo>/video/kit/*.py <repo>/video/kit/*.js <repo>/video/kit/head_style.txt .
 ```
-   Kao početni šablon uzmi `video/epizode/ep04/` (body.html, main.js, sfx.py) – najpotpunija epizoda. Glas korisnika ide u `audio/vo.mp3`.
+   Kao početni šablon uzmi `video/epizode/ep04/` (body.html, main.js, sfx.py) za animiranu epizodu, `ep05/` za mapu Knića sa bojenjem naselja, `ep06/` za epizodu sa tuđim snimkom. Glas korisnika ide u `audio/vo.mp3`.
 3. Kad je epizoda gotova: dodaj je u repo `video/epizode/epNN/` (izvori, sfx.py, vo.mp3, out/*.mp4, .srt, naslovna) i commituj/pushuj (korisnik je to tražio za ovaj kit).
 
 | Repo putanja | Sadržaj |
@@ -56,7 +56,7 @@ cp <repo>/video/kit/*.py <repo>/video/kit/*.js <repo>/video/kit/head_style.txt .
 | `video/epizode/ep05/` | rezultati po mestima: mapa Knića sa bojenjem naselja (NB mapa naselje→BM), kartice sa svim glasovima, rang gradova, mapa Srbije sa gradovima (cities.js) |
 | `video/epizode/ep06/` | ŠABLON ZA TUĐI SNIMAK: uvod VO + govornik sa titlovima (PNG overlay preko ffmpeg) + VO hronologija sa izvorima + Viber dokazi (zamućeni) + outro; align_g.py, ov.py, render_rng.py, sfx6.py |
 | `video/slike/izlaznost/`, `video/slike/rezultati/` | generatori i gotove slike (izlaznost po satima, rezultati 25.10.2026) |
-| `video/geo/` | build.mjs za serbia.js |
+| `video/geo/` | build.mjs za serbia.js, cities.mjs za koordinate gradova |
 | `video/podaci2026/` | Knić 2026 po BM (zapisnici), RIK presek po gradovima 27.10.2026 14:45 |
 | `podaci/`, `podaci/video_kit/` | istorijski podaci 2012–2023 i proverene serije |
 
@@ -118,9 +118,9 @@ Ako repo nije dostupan – zatraži music/tag mp3 i logo studentske liste od kor
 
 ## 4. Vizuelni stil (DS „Кнић без рудника“)
 - Platno **1080×1920**, 30 fps. Bela pozadina; „tamne“ scene `--p900 #16265a` sa belim tekstom (DARK mapa).
-- Boje: p900 #16265a, p700 #253f87, p400 #7e8bb5, p200 #b7c4ee, p100 #eaeefb, s200 #f2f4fa, s300 #e4e8f6, l100 #e1e6f4, ink #0b0f1e / #414a6d / #5c678f, crvena #c0152f (tekst #ac1129, na tamnom #ff8d9c). **Jedna crvena po kadru** (ključni broj/akcenat). Bez senki, radius 0.
+- Boje: p900 #16265a, p700 #253f87, p400 #7e8bb5, p200 #b7c4ee, p100 #eaeefb, s200 #f2f4fa, s300 #e4e8f6, l100 #e1e6f4, ink #0b0f1e / #414a6d / #5c678f, crvena #c0152f (tekst #ac1129, na tamnom #ff8d9c). **Jedna crvena po kadru** (ključni broj/akcenat). Bez senki, radius 0. Na mapama rezultata: Studentska lista crveno (#c0152f / svetlo #f2b8c1), Vučić plavo (#253f87 / svetlo #b7c4ee).
 - Fontovi: Oswald 700 uppercase za naslove (`.disp`, 100–150px), Oswald 500 nadnaslov (`.nad` 30px, top 150px: „Изборна аналитика · N/N · …“), Inter za tekst, JetBrains Mono (`.mono`, tnum) za SVE brojeve.
-- Margine 64px. Titl: dno 430px, Inter 600 46px, centriran, belo polje rgba(255,255,255,.92) (na tamnim scenama bez polja, beli tekst). Izvor-traka: top 1530px, visina 64, pozadina s300, JBM 23px, „Извор: …“. Sadržaj drži iznad ~1480px.
+- Margine 64px. Titl: dno 430px, Inter 600 46px, centriran, belo polje rgba(255,255,255,.92) (na tamnim scenama bez polja, beli tekst). Izvor-traka: top 1530px, visina 64, pozadina s300, JBM 23px, „Извор: …“. Sadržaj drži iznad ~1330px kad titl ima 2–3 reda; scene sa karticama/listama mogu sakriti titl (NOSUB) – SRT ostaje pun.
 - Animacije (deterministične, sve iz `render(t)`): elementi ulaze `fade()` = opacity + translateY 36px→0, 0,28 s, easeOutCubic; brojevi `cnt()` count-up (+ tick SFX); scene se smenjuju rezom (swipe SFX); mape Knića: selo se ističe kad se pomene (fill p100, stroke p700 12px); trake/linije rastu sa eio/eo.
 - Format brojeva: tačka za hiljade (3.783), zarez za decimale (51,81%), minus „−“.
 
@@ -193,7 +193,7 @@ function drawLogo(t){
  if(a2>0){x.save();x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,W,Math.PI+0.06,Math.PI+0.06-(Math.PI+0.12)*a2,true);x.closePath();x.arc(cx,cy,140*sc,0,Math.PI*2,true);x.clip('evenodd');x.drawImage(LOGO,0,0,W,W);x.restore();}
 }
 ```
-(Ako epizoda nema logo studentske liste, izostavi SLM blok i `sl*` elemente.)
+(Ako epizoda nema logo studentske liste, uzmi samo deo od `const LOGO` – ep05/ep06 imaju `common_logo.js`.)
 
 ### render_fn.js – kostur
 ```js
@@ -216,7 +216,7 @@ window.render=function(vt){
 window.ready=Promise.all([document.fonts.ready,new Promise(r=>{if(LOGO.complete)r();else LOGO.onload=r;})]);   // + img.decode() za sl*
 ```
 
-## 5. Skripte (u folderu epizode; originali u `video/kit/`)
+## 5. Skripte (u folderu epizode; originali u `video/kit/`; `render_rng.py t0 t1 out.mp4` iz ep06 renderuje samo opseg)
 ### render.py (pokreni u pozadini; ~1 min po 10 s videa)
 ```python
 import asyncio,subprocess,os
@@ -345,8 +345,8 @@ Najjači kadar (naslov + ključni broj): `python3 stills.py T` → `ffmpeg -i st
 - TAG = kraj poslednje VO rečenice + ~0,4 s. Ako korisnik pošalje ispravljenu rečenicu ili reč, ubaci je u VO (ffmpeg atrim/concat, skrati pauze ~0,1 s) i remapuj vremena deo-po-deo (primer ep02, KN/KO čvorovi).
 
 ## 7. Izlaz i imenovanje
-- `out/knic-izbori-NN-9x16-vK.mp4`, `.srt`, `knic-izbori-NN-naslovna.jpg` (rezultati: `knic-rezultati-…`). Nova verzija = novi vK.
-- Pošalji mp4, srt i naslovnu. Kad traži: FB opis 3–5 rečenica, ćirilica, izvor podataka, #КнићБезРудника.
+- `out/knic-<tema>-9x16-vK.mp4`, `.srt`, `knic-<tema>-naslovna.jpg` (npr. `knic-izbori-04-…`, `knic-rezultati-po-mestima-…`, `knic-csr-knic-…`). Nova verzija = novi vK.
+- Pošalji mp4, srt i naslovnu.
 - Gotovu epizodu dodaj u repo `video/epizode/epNN/` i pushuj.
 
 ## 7b. Posle predaje
