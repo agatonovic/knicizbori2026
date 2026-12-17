@@ -1,0 +1,330 @@
+<!doctype html><html lang="sr-Cyrl"><head><meta charset="utf-8"><style>
+@font-face{font-family:Oswald;src:url(assets/Oswald-var.woff2) format('woff2');font-weight:200 700}
+@font-face{font-family:Inter;src:url(assets/Inter-var.woff2) format('woff2');font-weight:100 900}
+@font-face{font-family:JBM;src:url(assets/JetBrainsMono-var.woff2) format('woff2');font-weight:100 800}
+:root{
+  --white:#ffffff;--s200:#f2f4fa;--s300:#e4e8f6;--l100:#e1e6f4;--l300:#7d8cbd;
+  --ink9:#0b0f1e;--ink6:#414a6d;--ink4:#5c678f;
+  --p900:#16265a;--p700:#253f87;--p400:#7e8bb5;--p200:#b7c4ee;--p100:#eaeefb;--ptx:#253f87;
+  --red:#c0152f;--redtx:#ac1129;--red100:#fbe8eb;
+}
+html,body{margin:0;padding:0;background:#fff}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--white);font-family:Inter,sans-serif;color:var(--ink9)}
+.scene{position:absolute;inset:0;display:none}
+.abs{position:absolute}
+.disp{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:-.01em}
+.nad{font-family:Oswald,sans-serif;font-weight:500;font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:var(--ptx)}
+.mono{font-family:JBM,monospace;font-weight:500;font-feature-settings:"tnum"}
+.lbl{font-family:Inter;font-weight:600;font-size:30px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink6)}
+#sub{position:absolute;left:64px;right:64px;bottom:430px;text-align:center;font-family:Inter;font-weight:600;font-size:46px;line-height:1.25;color:var(--ink9)}
+#sub span{display:inline;padding:6px 14px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#src{position:absolute;left:64px;right:64px;top:1530px;height:64px;background:var(--s300);display:flex;align-items:center;padding:0 22px;box-sizing:border-box;font-family:JBM;font-size:23px;color:var(--ink4);font-weight:500;white-space:nowrap;overflow:hidden}
+.grid{position:absolute;width:2px;background:var(--l100)}
+.tick{position:absolute;font-family:JBM;font-size:24px;color:var(--ink4);transform:translateX(-50%)}
+.cell{position:absolute;width:76px;height:76px;background:var(--s200)}
+.stepn{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;background:var(--p700);color:#fff;font-size:40px}
+</style></head><body><div id="stage"><style>
+.nav{position:absolute;left:64px;right:64px;top:96px;display:flex;gap:10px;z-index:5}
+.nav div{flex:1;height:10px;background:#e4e8f6}
+.nav div.on{background:#253f87}
+.box{position:absolute;background:#fff;border:4px solid var(--p700);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding:0 30px}
+.chip{position:absolute;left:64px;width:952px;height:110px;background:var(--p100);box-sizing:border-box;padding:0 32px;display:flex;align-items:center;gap:26px;font-family:Oswald;font-weight:700;font-size:60px;text-transform:uppercase;color:var(--p900)}
+.chip .mono{font-size:30px;color:var(--p400);font-weight:500}
+.big .mono{font-size:180px;line-height:1;color:var(--p900);letter-spacing:-.03em}
+.seat{position:absolute;width:52px;height:52px;border-radius:50%}
+.prs{position:absolute;width:96px;height:96px;border-radius:50%;box-sizing:border-box}
+.bar{position:absolute;left:64px;height:118px}
+.bar .nm{font-family:Inter;font-weight:600;font-size:28px;color:var(--ink9);white-space:nowrap}
+.bar .tr{position:absolute;left:0;top:44px;height:56px;background:var(--p700)}
+.bar .vl{position:absolute;top:50px;font-family:JBM;font-weight:500;font-size:40px;color:var(--p900)}
+.bar .ok{position:absolute;right:-60px;top:46px;font-family:Inter;font-weight:800;font-size:44px;color:var(--p700)}
+</style>
+<div class="nav" id="nav"></div>
+
+<!-- s1 dark: 25 councillors -->
+<div class="scene" id="s1" style="background:var(--p900)">
+ <div class="abs nad" id="s1n" style="left:64px;top:150px;color:#b7c4ee">Твоја општина · 02 · Избори</div>
+ <div class="abs lbl" id="s1l" style="left:64px;top:300px;color:#b7c4ee">Сваке 4 године</div>
+ <div class="abs disp" id="s1t" style="left:64px;top:350px;font-size:150px;color:#fff"><span class="mono" style="font-family:JBM;font-weight:500" id="s1c">25</span> одборника</div>
+ <div class="abs" id="s1g" style="left:64px;top:560px;width:952px;height:420px"></div>
+ <div class="abs lbl" id="s1d0" style="left:64px;top:1030px;color:#b7c4ee">Последњи локални избори</div>
+ <div class="abs mono" id="s1d" style="left:64px;top:1080px;font-size:120px;color:#ff8d9c;letter-spacing:-.03em">17.12.2023.</div>
+</div>
+
+<!-- s2 calling + deadlines -->
+<div class="scene" id="s2">
+ <div class="abs nad" style="left:64px;top:150px">Расписивање избора</div>
+ <div class="abs lbl" id="s2l" style="left:64px;top:220px">Изборе расписује</div>
+ <div class="box" id="s2b" style="left:64px;top:270px;width:952px;height:180px"><div class="disp" style="font-size:66px;line-height:1.05;color:var(--p900)">Председник<br>Народне скупштине</div></div>
+ <svg class="abs" id="tl" style="left:0;top:500px" width="1080" height="330" viewBox="0 0 1080 330">
+  <line id="tlA" x1="90" y1="150" x2="990" y2="150" stroke="#b7c4ee" stroke-width="8"/>
+  <rect id="tlW" x="0" y="118" width="0" height="64" fill="#253f87"/>
+  <circle cx="90" cy="150" r="18" fill="#16265a"/>
+  <text x="64" y="82" text-anchor="start" font-family="Inter" font-weight="700" font-size="28" letter-spacing="2" fill="#414a6d">РАСПИСИВАЊЕ</text>
+  <text x="90" y="240" text-anchor="middle" font-family="JBM" font-size="34" fill="#5c678f">дан 0</text>
+  <g id="tlT"><text id="t45" x="0" y="240" text-anchor="middle" font-family="JBM" font-size="34" fill="#16265a">45</text>
+   <text id="t60" x="0" y="240" text-anchor="middle" font-family="JBM" font-size="34" fill="#16265a">60</text>
+   <text id="tg" x="0" y="82" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" letter-spacing="2" fill="#253f87">ГЛАСАЊЕ</text>
+   <text id="tdn" x="0" y="300" text-anchor="middle" font-family="Inter" font-weight="600" font-size="28" fill="#414a6d">дана</text></g>
+ </svg>
+ <div class="abs" id="s2x" style="left:64px;top:880px;width:952px">
+  <div class="lbl">Прошли пут</div>
+  <div style="display:flex;align-items:center;gap:26px;margin-top:16px">
+   <div class="mono" style="font-size:70px;color:var(--p900)">1.11.2023.</div>
+   <svg width="90" height="40"><line x1="0" y1="20" x2="74" y2="20" stroke="#253f87" stroke-width="6"/><path d="M62,6 L84,20 L62,34" fill="none" stroke="#253f87" stroke-width="6"/></svg>
+   <div class="mono" style="font-size:70px;color:var(--p900)">17.12.2023.</div>
+  </div>
+ </div>
+ <div class="abs" id="s2n" style="left:64px;top:1100px;display:flex;align-items:baseline;gap:22px"><span class="mono" id="s2nv" style="font-size:150px;color:var(--red);line-height:1">46</span><span class="disp" style="font-size:70px;color:var(--p900)">дана</span></div>
+</div>
+
+<!-- s3 who can run + signatures -->
+<div class="scene" id="s3">
+ <div class="abs nad" style="left:64px;top:150px">Ко може на изборе</div>
+ <div class="abs disp" id="s3t" style="left:64px;top:210px;font-size:96px;color:var(--p900)">Изборна листа</div>
+ <div class="chip" id="ch0" style="top:360px"><span class="mono">01</span>Странке</div>
+ <div class="chip" id="ch1" style="top:490px"><span class="mono">02</span>Коалиције</div>
+ <div class="chip" id="ch2" style="top:620px"><span class="mono">03</span>Групе грађана</div>
+ <div class="abs big" id="s3p" style="left:64px;top:810px"><div class="lbl">Потребно</div><div style="display:flex;align-items:baseline;gap:24px;margin-top:10px"><span class="mono" id="s3pv" style="color:var(--red)">0</span><span class="disp" style="font-size:72px;color:var(--p900)">потписа<br>бирача</span></div></div>
+ <div class="abs" id="s3q" style="left:64px;top:1120px;width:952px;font-family:Inter;font-weight:500;font-size:32px;line-height:1.4;color:var(--ink6)">у општини до 20.000 бирача · Кнић: 10.221 бирач</div>
+</div>
+
+<!-- s4 gender quota -->
+<div class="scene" id="s4">
+ <div class="abs nad" style="left:64px;top:150px">Родна квота</div>
+ <div class="abs" id="s4t" style="left:64px;top:210px;display:flex;align-items:baseline;gap:24px"><span class="mono" style="font-size:150px;color:var(--red);line-height:1">40%</span><span class="disp" style="font-size:60px;color:var(--p900)">најмање<br>мање заступљеног пола</span></div>
+ <div class="abs" id="s4g" style="left:64px;top:470px;width:952px;height:760px"></div>
+</div>
+
+<!-- s5 election commission -->
+<div class="scene" id="s5">
+ <div class="abs nad" style="left:64px;top:150px">Ко спроводи изборе</div>
+ <div class="abs disp" id="s5t" style="left:64px;top:210px;width:952px;font-size:90px;color:var(--p900)">Општинска изборна комисија</div>
+ <div class="abs lbl" id="s5l" style="left:64px;top:440px">Стални састав</div>
+ <div class="abs" id="s5g" style="left:64px;top:490px;width:952px;height:300px"></div>
+ <div class="abs" id="s5a" style="left:64px;top:780px;width:952px;display:flex;align-items:center;gap:20px;font-family:Inter;font-weight:600;font-size:32px;color:var(--ink9)"><span class="lbl" style="color:var(--ptx)">именује</span>Скупштина општине, на предлог одборничких група</div>
+ <div class="abs lbl" id="s5l2" style="left:64px;top:900px">Током избора · проширени састав</div>
+ <div class="abs" id="s5h" style="left:64px;top:950px;width:952px;height:200px"></div>
+ <div class="abs" id="s5c" style="left:64px;top:1120px;width:952px;font-family:Inter;font-weight:500;font-size:30px;line-height:1.35;color:var(--ink6)">свака проглашена листа може да предложи члана и заменика · 2023: 6 листа</div>
+</div>
+
+<!-- s6 polling stations + turnout -->
+<div class="scene" id="s6">
+ <div class="abs nad" style="left:64px;top:150px">Дан избора</div>
+ <svg class="abs" id="map" style="left:40px;top:190px" width="620" height="650" viewBox="0 0 1000 1049"></svg>
+ <div class="abs" id="m0" style="left:680px;top:330px"><div class="mono" style="font-size:150px;line-height:1;color:var(--p900)">36</div><div class="lbl" style="margin-top:8px">бирачких<br>места</div></div>
+ <div class="abs" id="tw" style="left:64px;top:880px;width:952px">
+  <div class="lbl">Локални избори 2023. · бира се Скупштина општине</div>
+  <div style="position:relative;margin-top:22px;height:90px;background:var(--s300)"><div id="twb" style="position:absolute;left:0;top:0;bottom:0;width:0;background:var(--p700)"></div>
+   <div class="mono" id="twp" style="position:absolute;right:20px;top:14px;font-size:56px;color:var(--p900)">0</div></div>
+  <div style="display:flex;justify-content:space-between;margin-top:20px;font-family:Inter;font-weight:600;font-size:30px;color:var(--ink6)"><span>гласало <span class="mono" id="twg" style="color:var(--red);font-size:44px">0</span></span><span>уписано <span class="mono" style="color:var(--p900);font-size:44px">10.481</span></span></div>
+ </div>
+</div>
+
+<!-- s7 lists and threshold -->
+<div class="scene" id="s7">
+ <div class="abs nad" style="left:64px;top:150px">Локални избори 2023. · гласови по листама</div>
+ <div class="abs disp" id="s7t" style="left:64px;top:205px;font-size:96px;color:var(--p900)">6 листа</div>
+ <div id="bars"></div>
+ 
+ <div class="abs" id="thl" style="left:0;top:1160px;font-family:Inter;font-weight:700;font-size:28px;color:var(--redtx);white-space:nowrap">цензус 3% = <span class="mono" id="thv">0</span> гласа</div>
+</div>
+
+<!-- s8 teaser -->
+<div class="scene" id="s8">
+ <div class="abs nad" style="left:64px;top:150px">Следећа епизода</div>
+ <div class="abs disp" id="s8t" style="left:64px;top:210px;width:952px;font-size:100px;color:var(--p900)">Како гласови постају <span style="color:var(--red)">25</span> места?</div>
+ <div class="abs" id="s8g" style="left:64px;top:560px;width:952px;height:420px"></div>
+ <div class="abs" id="s8e" style="left:64px;top:1080px;width:952px;height:120px;background:var(--p700);display:flex;align-items:center;padding:0 32px;box-sizing:border-box;gap:24px"><span class="mono" style="font-size:36px;color:#b7c4ee">03</span><span class="disp" style="font-size:58px;color:#fff">Од гласа до мандата</span></div>
+</div>
+
+<!-- s9 dark: next elections -->
+<div class="scene" id="s9" style="background:var(--p900)">
+ <div class="abs nad" style="left:64px;top:150px;color:#b7c4ee">Ако не буде ванредних избора</div>
+ <div class="abs lbl" id="s9l" style="left:64px;top:400px;color:#b7c4ee">Следећи локални избори у Книћу</div>
+ <div class="abs disp" id="s9a" style="left:64px;top:460px;font-size:100px;color:#fff">крај <span class="mono" style="font-family:JBM;font-weight:500">2027.</span></div>
+ <div class="abs disp" id="s9b" style="left:64px;top:590px;font-size:100px;color:#fff">или почетак <span class="mono" style="font-family:JBM;font-weight:500">2028.</span></div>
+ <div class="abs disp" id="s9c" style="left:64px;top:900px;width:952px;font-size:84px;line-height:1.05;color:#fff">Твој глас бира оне који <span style="color:#ff8d9c">бирају све остале.</span></div>
+</div>
+
+<div class="scene" id="so">
+ <canvas id="logo" class="abs" width="1600" height="1600" style="left:140px;top:420px;width:800px;height:800px"></canvas>
+ <div class="abs disp" id="sod" style="left:0;right:0;top:1300px;text-align:center;font-size:64px;color:var(--p700)">Твоја општина · 02</div>
+</div>
+<div id="sub"><span id="subt"></span></div><div id="src"></div>
+</div><script src="data.js"></script><script>const O=0.30, TAG=121.90, END=TAG+3.97+2.6;
+window.DURATION=END+O;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lin=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);
+const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const fmt=n=>{const s=Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return (n<0?'−':'')+s;};
+const cnt=(t,a,d,v)=>fmt(v*eo(lin(t,a,a+d)));
+function fade(el,t,a,dur=.28,dy=36){const p=eo(lin(t,a,a+dur));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dy}px)`;}
+
+const SUBS=[
+ [0.00,5.35,'Сваке четири године бирамо 25 одборника Скупштине општине Кнић.'],
+ [5.90,9.99,'Последњи пут – 17. децембра 2023.'],
+ [11.14,14.53,'Локалне изборе расписује председник Народне скупштине.'],
+ [15.20,20.95,'Од расписивања до гласања прође најмање 45, а највише 60 дана.'],
+ [21.75,27.39,'Прошли пут избори су расписани 1. новембра – 46 дана пре гласања.'],
+ [28.06,29.60,'Ко може да изађе на изборе?'],
+ [30.18,32.89,'Странке, коалиције и групе грађана.'],
+ [33.56,38.80,'У општини са мање од 20.000 бирача, листи треба 200 потписа бирача.'],
+ [39.39,44.32,'На листи мора бити најмање 40% кандидата мање заступљеног пола.'],
+ [44.92,47.74,'Међу сваких пет кандидата – најмање два.'],
+ [48.36,51.33,'Изборе спроводи Општинска изборна комисија.'],
+ [51.93,59.40,'Њен стални састав – председника и шест чланова – именује Скупштина општине, на предлог одборничких група.'],
+ [60.03,65.54,'Током избора, свака проглашена листа може да предложи и свог члана и заменика.'],
+ [66.16,71.98,'На дан избора, Кнић гласа на 36 бирачких места, у свим крајевима општине.'],
+ [72.66,78.32,'На локалним изборима 2023 – на којима је изабран садашњи сазив Скупштине –'],
+ [78.77,84.35,'гласало је 6.794 бирача, око 65 посто.'],
+ [85.04,87.23,'На изборима је било шест листа.'],
+ [87.91,94.62,'Да би листа учествовала у расподели мандата, мора да освоји најмање 3% гласова оних који су гласали.'],
+ [95.23,97.97,'У Книћу – најмање 204 гласа.'],
+ [98.50,101.14,'Свих шест листа прешло је тај праг.'],
+ [101.77,106.00,'Али како се гласови претварају у 25 места у Скупштини?'],
+ [106.67,108.56,'То је тема следеће епизоде.'],
+ [109.25,117.27,'Ако не буде ванредних избора, следећи локални избори у Книћу су крајем 2027. или почетком 2028.'],
+ [117.95,121.47,'Твој глас бира оне који бирају све остале.'],
+ [TAG+0.28,TAG+1.37,'Ви одлучујете –'],[TAG+2.00,TAG+3.68,'Кнић без рудника.']];
+const SC=[['s1',-9,10.6],['s2',10.6,27.75],['s3',27.75,39.1],['s4',39.1,48.1],['s5',48.1,65.85],['s6',65.85,84.75],['s7',84.75,101.5],['s8',101.5,108.95],['s9',108.95,TAG-0.25],['so',TAG-0.25,999]];
+const SRC={
+ s1:'Извор: ЗЛИ чл. 1 · Сл. гл. општине Кнић 2/2024',
+ s2:'Извор: Закон о локалним изборима, чл. 34–35 · Народна скупштина',
+ s3:'Извор: Закон о локалним изборима, чл. 37, 43 · РИК 2026.',
+ s4:'Извор: Закон о локалним изборима, чл. 41',
+ s5:'Извор: Закон о локалним изборима, чл. 12, 18, 20',
+ s6:'Извор: ОИК Кнић, записници по бирачким местима, 2023.',
+ s7:'Извор: ОИК Кнић 2023. · ЗЛИ чл. 61 · 3% од 6.794 гласала',
+ s9:'Извор: ЗЛИ чл. 35 · конститутивна седница 23.01.2024.',
+};
+const DARK={s1:1,s9:1};
+const NOSUB={s9:0};
+$('nav').innerHTML=Array.from({length:15},(_,i)=>`<div class="${i===1?'on':''}"></div>`).join('');
+
+// hemicycle 25 seats
+function hemi(el,col){const rows=[[170,4],[250,6],[330,7],[410,8]];let h='',k=0;const cx=476,cy=410;const out=[];
+ rows.forEach(([r,n])=>{for(let i=0;i<n;i++){const a=Math.PI*(1-(i+0.5)/n);out.push([cx+r*Math.cos(a),cy-r*Math.sin(a),a]);}});
+ out.sort((p,q)=>q[2]-p[2]);
+ out.forEach(([x,y],i)=>h+=`<div class="seat" id="${el.id}_${i}" style="left:${x-26}px;top:${y-26}px;background:${col}"></div>`);el.innerHTML=h;}
+hemi($('s1g'),'#ffffff');hemi($('s8g'),'#b7c4ee');
+
+// gender grid: 5 rows x 5, pattern 3+2
+const PAT=['AABAB','BAABA','ABABA','AABBA','BABAA'];
+(function(){let h='';PAT.forEach((r,i)=>{[...r].forEach((c,j)=>{const n=i*5+j+1;
+ h+=`<div class="abs gs" id="gs${n}" style="left:${j*160}px;top:${i*148}px;width:140px;height:128px;background:${c==='A'?'#253f87':'#fff'};border:4px solid #253f87;box-sizing:border-box">
+ <div class="mono" style="position:absolute;left:12px;top:8px;font-size:24px;color:${c==='A'?'#b7c4ee':'#7e8bb5'}">${n}</div>
+ <svg style="position:absolute;left:44px;top:34px" width="48" height="76"><circle cx="24" cy="16" r="13" fill="${c==='A'?'#fff':'#253f87'}"/><path d="M4,74 Q4,36 24,36 Q44,36 44,74Z" fill="${c==='A'?'#fff':'#253f87'}"/></svg></div>`;});
+ h+=`<div class="abs gr" id="gr${i}" style="left:808px;top:${i*148+30}px;font-family:JBM;font-size:46px;color:#16265a;white-space:nowrap">3+2</div>`;});
+ $('s4g').innerHTML=h;})();
+
+// commission
+(function(){let h='';for(let i=0;i<7;i++){const p=i===0;h+=`<div class="prs" id="pm${i}" style="left:${i*136}px;top:20px;background:${p?'#253f87':'#eaeefb'};border:4px solid #253f87"><div style="position:absolute;left:0;right:0;top:${p?24:28}px;text-align:center;font-family:Oswald;font-weight:700;font-size:${p?38:30}px;color:${p?'#fff':'#253f87'}">${p?'П':i}</div></div>
+ <div class="abs" id="pl${i}" style="left:${i*136-20}px;top:130px;width:136px;text-align:center;font-family:Inter;font-weight:600;font-size:21px;color:#414a6d">${p?'председник':'члан'}</div>`;}
+ h+=`<div class="abs" id="pz" style="left:0;top:180px;font-family:Inter;font-weight:500;font-size:26px;color:#5c678f">+ заменик председника и 6 заменика чланова</div>`;
+ $('s5g').innerHTML=h;
+ h='';for(let i=0;i<6;i++)h+=`<div class="prs" id="px${i}" style="left:${i*136}px;top:20px;background:#fff;border:4px dashed #7e8bb5"><div style="position:absolute;left:0;right:0;top:28px;text-align:center;font-family:Oswald;font-weight:700;font-size:30px;color:#7e8bb5">+1</div></div>`;
+ $('s5h').innerHTML=h;})();
+
+// Knić map + BM
+(function(){let h=`<path d="${MAPD.opstina}" fill="#f2f4fa" stroke="none"/>`;
+ MAPD.nas.forEach(n=>h+=`<path d="${n.d}" fill="#f2f4fa" stroke="#b7c4ee" stroke-width="3"/>`);
+ h+=`<path d="${MAPD.jezero}" fill="#b7c4ee"/><path d="${MAPD.opstina}" fill="none" stroke="#253f87" stroke-width="5"/>`;
+ MAPD.bm.forEach(b=>h+=`<g class="bmd" id="bm${b.bm}" opacity="0"><circle cx="${b.x}" cy="${b.y}" r="17" fill="#253f87" stroke="#fff" stroke-width="5"/></g>`);
+ $('map').innerHTML=h;})();
+const BMO=[...MAPD.bm].sort((a,b)=>(a.x+0.4*a.y)-(b.x+0.4*b.y)).map(b=>b.bm);
+
+// lists 2023
+const L=[['Александар Вучић – Кнић не сме да стане',3522],['Кнић против насиља',765],['Народни покрет Србије – Кнић',709],['Ви одлучујете – Кнић без рудника',635],['Ивица Дачић – Премијер Србије',530],['Јединствена Србија – Драган Марковић Палма – Бетула',441]];
+const BW=700, BX=64, THR=204, BT=[85.3,85.7,86.0,86.3,86.6,86.9];
+$('bars').innerHTML=L.map((l,i)=>`<div class="bar" id="b${i}" style="top:${340+i*135}px;width:952px"><div class="nm">${l[0]}</div><div class="tr" id="bt${i}"></div><div class="ths" style="position:absolute;top:34px;width:5px;height:76px;background:#c0152f;left:${THR/3522*BW-2}px"></div><div class="vl" id="bv${i}"></div><div class="ok" id="bk${i}" style="right:0">✓</div></div>`).join('');
+const thrX=BX+THR/3522*BW;$('thl').style.left=(thrX-10)+'px';
+
+const LOGO=new Image();LOGO.src='assets/logo.png';
+function drawLogo(t){
+ const c=$('logo'),x=c.getContext('2d');const W=c.width,cx=W/2,cy=W/2;x.clearRect(0,0,W,W);
+ if(!LOGO.complete)return;const sc=W/447;
+ const pc=eo(lin(t,TAG-0.25,TAG+0.35));
+ x.save();x.globalAlpha=pc;x.beginPath();x.arc(cx,cy,140*sc,0,Math.PI*2);x.clip();x.drawImage(LOGO,0,(1-pc)*30,W,W);x.restore();
+ const a1=eio(lin(t,TAG+0.20,TAG+1.45));
+ if(a1>0){x.save();x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,W,Math.PI-0.06,Math.PI-0.06+(Math.PI+0.12)*a1,false);x.closePath();x.arc(cx,cy,140*sc,0,Math.PI*2,true);x.clip('evenodd');x.drawImage(LOGO,0,0,W,W);x.restore();}
+ const a2=eio(lin(t,TAG+1.95,TAG+3.70));
+ if(a2>0){x.save();x.beginPath();x.moveTo(cx,cy);x.arc(cx,cy,W,Math.PI+0.06,Math.PI+0.06-(Math.PI+0.12)*a2,true);x.closePath();x.arc(cx,cy,140*sc,0,Math.PI*2,true);x.clip('evenodd');x.drawImage(LOGO,0,0,W,W);x.restore();}
+}
+
+
+let lastScene=null;
+window.render=function(vt){
+ const t=vt-O;
+ let cur=SC.find(s=>t>=s[1]&&t<s[2])[0];
+ if(cur!==lastScene){document.querySelectorAll('.scene').forEach(e=>e.style.display='none');$(cur).style.display='block';lastScene=cur;}
+ const s=NOSUB[cur]?null:SUBS.find(x=>t>=x[0]-0.05&&t<x[1]+0.25);
+ const sub=$('subt');sub.textContent=s?s[2]:'';
+ const dark=DARK[cur];
+ sub.style.color=dark?'#ffffff':(cur==='so'?'#16265a':'#0b0f1e');
+ sub.style.background=dark?'rgba(22,38,90,0)':'rgba(255,255,255,.92)';
+ $('sub').style.display=s?'block':'none';
+ let src=SRC[cur];$('src').style.display=src?'flex':'none';if(src)$('src').textContent=src;
+ $('nav').style.display=(DARK[cur]||cur==='so')?'none':'flex';
+
+ if(cur==='s1'){
+  fade($('s1n'),t,-0.2);fade($('s1l'),t,0.3);fade($('s1t'),t,1.6);
+  for(let i=0;i<25;i++){const a=2.0+i*0.07;const p=eo(lin(t,a,a+0.25));const e=$('s1g_'+i);e.style.opacity=p;e.style.transform=`scale(${0.4+0.6*p})`;}
+  fade($('s1d0'),t,5.9);fade($('s1d'),t,6.4);
+ }
+ if(cur==='s2'){
+  fade($('s2l'),t,10.9);fade($('s2b'),t,11.3);
+  const X=d=>90+d/60*900;
+  const ta=eo(lin(t,15.2,15.6));$('tl').style.opacity=ta;
+  const w=eo(lin(t,17.6,18.6));$('tlW').setAttribute('x',X(45));$('tlW').setAttribute('width',(X(60)-X(45))*w);
+  $('t45').setAttribute('x',X(45));$('t60').setAttribute('x',X(60));$('tg').setAttribute('x',(X(45)+X(60))/2);$('tdn').setAttribute('x',(X(45)+X(60))/2);
+  $('t45').setAttribute('opacity',eo(lin(t,17.6,17.9)));$('t60').setAttribute('opacity',eo(lin(t,19.0,19.3)));
+  $('tg').setAttribute('opacity',eo(lin(t,16.6,16.9)));$('tdn').setAttribute('opacity',eo(lin(t,19.2,19.5)));
+  fade($('s2x'),t,21.8);fade($('s2n'),t,25.2);$('s2nv').textContent=cnt(t,25.2,1.0,46);
+ }
+ if(cur==='s3'){
+  fade($('s3t'),t,28.0);fade($('ch0'),t,30.2);fade($('ch1'),t,31.0);fade($('ch2'),t,31.9);
+  fade($('s3p'),t,33.6);$('s3pv').textContent=cnt(t,36.3,1.4,200);fade($('s3q'),t,34.6);
+ }
+ if(cur==='s4'){
+  fade($('s4t'),t,39.3);
+  for(let n=1;n<=25;n++){const a=40.2+(n-1)*0.07;const p=eo(lin(t,a,a+0.22));const e=$('gs'+n);e.style.opacity=p;e.style.transform=`scale(${0.7+0.3*p})`;}
+  for(let i=0;i<5;i++){fade($('gr'+i),t,45.0+i*0.25,.25,0);}
+ }
+ if(cur==='s5'){
+  fade($('s5t'),t,48.4);fade($('s5l'),t,51.9);
+  for(let i=0;i<7;i++){const a=i===0?53.5:54.0+i*0.15;const p=eo(lin(t,a,a+0.25));$('pm'+i).style.opacity=p;$('pm'+i).style.transform=`scale(${0.6+0.4*p})`;$('pl'+i).style.opacity=p;}
+  $('pz').style.opacity=eo(lin(t,55.3,55.6));
+  fade($('s5a'),t,55.8);
+  fade($('s5l2'),t,60.1);
+  for(let i=0;i<6;i++){const a=61.0+i*0.25;const p=eo(lin(t,a,a+0.25));$('px'+i).style.opacity=p;$('px'+i).style.transform=`scale(${0.6+0.4*p})`;}
+  fade($('s5c'),t,62.8);
+ }
+ if(cur==='s6'){
+  $('map').style.opacity=eo(lin(t,65.9,66.3));
+  BMO.forEach((b,j)=>{const a=67.0+j*0.11;const p=eo(lin(t,a,a+0.2));const e=$('bm'+b);e.setAttribute('opacity',p);});
+  fade($('m0'),t,67.4);$('m0').querySelector('.mono').textContent=cnt(t,67.4,3.8,36);
+  fade($('tw'),t,72.7);
+  const p=eo(lin(t,78.8,81.2));$('twb').style.width=(64.82*p)+'%';
+  $('twp').textContent=(64.8*p).toFixed(1).replace('.',',')+'%';$('twg').textContent=fmt(6794*p);
+ }
+ if(cur==='s7'){
+  fade($('s7t'),t,85.0);
+  L.forEach((l,i)=>{fade($('b'+i),t,BT[i],.25,20);const p=eo(lin(t,BT[i]+0.1,BT[i]+0.8));
+   const w=l[1]/3522*BW*p;$('bt'+i).style.width=w+'px';$('bv'+i).style.left=(w+18)+'px';$('bv'+i).textContent=fmt(l[1]*p);
+   const k=eo(lin(t,98.6+i*0.2,98.9+i*0.2));$('bk'+i).style.opacity=k;});
+  document.querySelectorAll('.ths').forEach((e,i)=>{const p=eo(lin(t,88.5+i*0.08,88.8+i*0.08));e.style.opacity=p;e.style.transform=`scaleY(${p})`;});
+  fade($('thl'),t,95.3,.25,10);$('thv').textContent=cnt(t,95.3,1.2,204);
+ }
+ if(cur==='s8'){
+  fade($('s8t'),t,101.8);
+  for(let i=0;i<25;i++){const a=102.6+i*0.06;const p=eo(lin(t,a,a+0.22));const e=$('s8g_'+i);e.style.opacity=p;e.style.transform=`scale(${0.4+0.6*p})`;}
+  fade($('s8e'),t,106.7);
+ }
+ if(cur==='s9'){fade($('s9l'),t,109.2);fade($('s9a'),t,111.3);fade($('s9b'),t,114.6);fade($('s9c'),t,118.0,.4);}
+ if(cur==='so'){drawLogo(t);$('sod').style.opacity=eo(lin(t,TAG+3.9,TAG+4.4));}
+};
+window.ready=Promise.all([document.fonts.ready,new Promise(r=>{if(LOGO.complete)r();else LOGO.onload=r;})]);
+</script></body></html>
