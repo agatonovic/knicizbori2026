@@ -34,10 +34,21 @@ for n in D['nas']:
     p=100*sum(g[k-1] for k in ks)/sum(u[k-1] for k in ks)
     paths+=f'<path d="{n["d"]}" fill="{col(p)}" stroke="#ffffff" stroke-width="4"/>'
 paths+=f'<path d="{D["jezero"]}" fill="#b7c4ee" opacity=".6"/><path d="{D["opstina"]}" fill="none" stroke="#7d8cbd" stroke-width="4"/>'
-off={23:(-36,14),24:(36,14),25:(0,-44)}
+import re as _re
+from shapely.geometry import Polygon as _Pg, MultiPolygon as _MP
+from shapely.ops import polylabel as _pl
+def _poly(dd):
+    rings=[[tuple(map(float,q.split(','))) for q in r.strip().split()] for r in _re.findall(r'M([^MZ]+)Z?',dd)]
+    m=_MP([_Pg(r) for r in rings if len(r)>2]).buffer(0)
+    return max(m.geoms,key=lambda x:x.area) if m.geom_type=='MultiPolygon' else m
+_PP={n['l']:_poly(n['d']) for n in D['nas']}
+BMN={1:'Čestin',20:'Zabojnica',26:'Konjuša',35:'Toponica'}
+for _k,_v in NAS.items():
+    for _b in _v: BMN.setdefault(_b,_k)
+off={23:(-36,14),24:(36,14),25:(0,-44),14:(-31,0),15:(31,0),16:(-31,0),17:(31,0)}
 dots=''
-for b in D['bm']:
-    o=off.get(b['bm'],(0,0)); x,y=b['x']+o[0],b['y']+o[1]; k=b['bm']
+for k in range(1,37):
+    c=_pl(_PP[BMN[k]],tolerance=1.0); o=off.get(k,(0,0)); x,y=round(c.x+o[0],1),round(c.y+o[1],1)
     dots+=f'<circle cx="{x}" cy="{y}" r="27" fill="#16265a" stroke="#fff" stroke-width="5"/><text x="{x}" y="{y+11}" text-anchor="middle" font-family="JBM" font-weight="700" font-size="30" fill="#fff">{k}</text>'
 # comparison: 2022 (≈ процена, председнички + парламентарни истог дана) и 25.10.2026 (тачно, подаци са БМ)
 E22={'8':2.0,'10':8.2,'12':19.6,'14':32.5,'16':43.5,'18':52.9,'19':56.7,'20':60.57}
