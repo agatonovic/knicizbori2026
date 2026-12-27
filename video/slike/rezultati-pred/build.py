@@ -34,7 +34,7 @@ for k in range(1,37):
     dots+=f'<circle cx="{x}" cy="{y}" r="27" fill="#16265a" stroke="#fff" stroke-width="5"/><text x="{x}" y="{y+11}" text-anchor="middle" font-family="JBM" font-weight="700" font-size="30" fill="#fff">{k}</text>'
 summ=''
 for i,(nm,v,c) in enumerate([('Радомир Саичић',S,'#c0152f'),('Ивица Дачић',Dd,'#7e8bb5'),('Богољуб Карић',K,'#7e8bb5')]):
-    y=i*96; w=250*v/S
+    y=i*96; w=190*v/S
     summ+=f'<text x="0" y="{y+28}" font-family="Inter" font-weight="700" font-size="28" fill="#0b0f1e">{nm}</text><rect x="0" y="{y+40}" width="{w}" height="28" fill="{c}"/><text x="{w+12}" y="{y+64}" font-family="JBM" font-weight="700" font-size="30" fill="{"#ac1129" if i==0 else "#0b0f1e"}">{sr(100*v/G)}% <tspan font-size="22" font-weight="500" fill="#5c678f">{th(v)}</tspan></text>'
 trs=''
 for i in range(18):
@@ -56,7 +56,10 @@ body{{margin:0}}#c{{position:relative;width:1080px;height:1920px;background:#fff
 <div class="a" style="left:64px;top:110px;width:820px;font-family:Oswald;font-weight:700;font-size:92px;line-height:.92;text-transform:uppercase">Резултати<br>по местима</div>
 <div class="a" style="left:64px;top:295px;padding:8px 16px;border:3px solid #0b0f1e;font-family:Oswald;font-weight:600;font-size:26px;letter-spacing:.06em">ПРЕЛИМИНАРНО · СВИХ 36 БИРАЧКИХ МЕСТА</div>
 <div class="a lbl" style="left:64px;top:385px;font-family:Inter;font-weight:700;font-size:24px;letter-spacing:.06em;color:#414a6d">ОПШТИНА КНИЋ · % ГЛАСАЛИХ</div>
-<svg class="a" style="left:64px;top:425px" width="500" height="290" viewBox="0 0 500 290">{summ}</svg>
+<img class="a" src="saicic.jpg" style="left:64px;top:428px;width:82px;height:82px;border-radius:50%;object-fit:cover;outline:4px solid #c0152f;outline-offset:2px">
+<img class="a" src="dacic.jpg" style="left:64px;top:524px;width:82px;height:82px;border-radius:50%;object-fit:cover">
+<img class="a" src="karic.jpg" style="left:64px;top:620px;width:82px;height:82px;border-radius:50%;object-fit:cover">
+<svg class="a" style="left:166px;top:425px" width="400" height="290" viewBox="0 0 400 290">{summ}</svg>
 <div class="a" style="left:64px;top:730px;width:470px;font-size:23px;line-height:1.45;color:#0b0f1e">Гласало <b style="font-family:JBM">{th(G)}</b> од {th(U)} · <b style="font-family:JBM">{sr(100*G/U,2)}%</b><br>Неважећих <b style="font-family:JBM">{NEV}</b> ({sr(100*NEV/G)}%)<br><span style="color:#414a6d">Саичић највише: <b>{names[mx-1]}</b> <b style="font-family:JBM;color:#ac1129">{sr(sp[mx])}%</b><br>најмање: <b>{names[mn-1]}</b> <b style="font-family:JBM">{sr(sp[mn])}%</b></span></div>
 <svg class="a" style="left:560px;top:370px" width="460" height="482" viewBox="0 0 1000 1049">{paths}{dots}</svg>
 <div class="a" style="left:600px;top:862px;display:flex;align-items:center;gap:12px;font-family:JBM;font-size:20px;color:#414a6d">{sr(lo)}% <span style="display:inline-block;width:150px;height:14px;background:linear-gradient(90deg,#fbe8eb,#c0152f)"></span> {sr(hi)}% Саичић</div>
